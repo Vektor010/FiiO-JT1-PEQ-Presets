@@ -1,7 +1,13 @@
+<p align="right">
+  <b>🇷🇺 Русский</b> &bull; <a href="README_EN.md"><b>🇺🇸 English</b></a>
+</p>
+
 <div align="center">
 
 # 🎧 FiiO / JadeAudio JT1 — Ultimate PEQ Presets
 
+[![Release](https://img.shields.io/badge/Release-v1.0.0-10B981?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Vektor010/FiiO-JT1-PEQ-Presets/releases/latest)
+[![Telegram](https://img.shields.io/badge/Telegram-NexCore_PC-26A5E4?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/nexcorepc)
 [![FiiO](https://img.shields.io/badge/Headphones-FiiO_JT1-black?style=for-the-badge&logo=audio-spectrum)](https://www.fiio.com/)
 [![Topping](https://img.shields.io/badge/DAC-Topping_DX1_II-blue?style=for-the-badge)](https://home.toppingaudio.com/)
 [![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](#)
@@ -87,5 +93,17 @@
 
 ---
 <div align="center">
-  <i>Создано для сообщества. Если вам помогли эти пресеты, поделитесь ссылкой!</i>
+
+### 📣 Telegram-канал — **NexCore PC**
+
+[![Telegram](https://img.shields.io/badge/Telegram-NexCore_PC_%7C_@nexcorepc-26A5E4?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/nexcorepc)
+
+Звук, пресеты ЦАП, настройка ПК и свежие релизы: **[https://t.me/nexcorepc](https://t.me/nexcorepc)**
+
 </div>
+
+---
+
+## 🏷️ Теги для поиска
+
+`fiio-jt1` `jadeaudio-jt1` `peq-presets` `equalizer-apo` `topping-webhid` `topping-dx1` `gaming-audio` `cs2-sound` `harman-target` `nexcorepc` `vektor010`
