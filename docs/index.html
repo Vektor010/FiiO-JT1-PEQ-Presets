@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Интерактивный PEQ-тренажёр (RBJ Biquad Demo)</title>
+  <style>
+    :root {
+      --bg: #12141a;
+      --card: #181b23;
+      --border: #333a4a;
+      --text: #f0f4fa;
+      --muted: #9aa7bf;
+      --cyan: #00d4ff;
+      --amber: #ffa826;
+      --green: #91e187;
+      --red: #ff5c76;
+    }
+    * { box-sizing: border-box; font-family: "Segoe UI", system-ui, -apple-system, sans-serif; }
+    body { margin: 0; padding: 24px; background: var(--bg); color: var(--text); }
+    .container { max-width: 1180px; margin: 0 auto; }
+    h1 { margin: 0 0 6px; font-size: 24px; }
+    .subtitle { color: var(--muted); margin-bottom: 16px; font-size: 14px; }
+    .notice {
+      background: rgba(255, 168, 38, 0.12);
+      border: 1px solid rgba(255, 168, 38, 0.45);
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-size: 13px;
+      margin-bottom: 18px;
+      line-height: 1.45;
+    }
+    .grid { display: grid; grid-template-columns: 1fr 340px; gap: 18px; }
+    @media (max-width: 960px) { .grid { grid-template-columns: 1fr; } }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    canvas { width: 100%; height: 420px; display: block; border-radius: 8px; background: #10131a; }
+    .stats {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 12px;
+    }
+    .stat-box {
+      background: #12151d; border: 1px solid var(--border); border-radius: 8px; padding: 10px;
+    }
+    .stat-label { font-size: 11px; color: var(--muted); text-transform: uppercase; }
+    .stat-val { font-size: 18px; font-weight: 700; margin-top: 4px; }
+    .band-card {
+      background: #12151d; border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; margin-bottom: 10px;
+    }
+    .band-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 6px 0; font-size: 13px; }
+    input[type="range"] { flex: 1; accent-color: var(--cyan); }
+    select, button {
+      background: #202533; color: var(--text); border: 1px solid var(--border);
+      border-radius: 6px; padding: 4px 8px; font-size: 12px; cursor: pointer;
+    }
+    .ok { color: var(--green); }
+    .warn { color: var(--red); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Интерактивный PEQ-тренажёр (RBJ Biquad)</h1>
+    <div class="subtitle">Учебная демонстрация: как работают Frequency, Gain, Q, типы фильтров (PK / LSC / HSC) и Preamp.</div>
+    <div class="notice">
+      <strong>Важно:</strong> это математическая демонстрация работы параметрического эквалайзера (уравнения RBJ Biquad при 48 kHz),
+      <strong>а не новое измерение FiiO JT1</strong>. Условная серая линия — упрощённый контур для наглядности, голубая — результат после фильтров, зелёная — условный ориентир.
+    </div>
+
+    <div class="grid">
+      <div class="panel">
+        <canvas id="frCanvas" width="900" height="440"></canvas>
+        <div class="stats">
+          <div class="stat-box">
+            <div class="stat-label">Макс. подъём (MaxBoost)</div>
+            <div class="stat-val" id="maxBoostVal">+0.00 dB</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Нужный Preamp (запас 2 dB)</div>
+            <div class="stat-val" id="reqPreampVal">-2.0 dB</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Текущий Preamp / Статус</div>
+            <div class="stat-val" id="clipStatus">OK</div>
+          </div>
+        </div>
+        <div class="row" style="margin-top:12px;">
+          <label for="userPreamp">Ручной Preamp (dB): <strong id="userPreampLbl">-6.0 dB</strong></label>
+          <input id="userPreamp" type="range" min="-12" max="0" step="0.1" value="-6.0" />
+          <button id="autoPreampBtn">Авто-Preamp (−MaxBoost − 2 dB)</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <strong>Фильтры (RBJ Biquad)</strong>
+          <button id="resetBtn">Сброс</button>
+        </div>
+        <div id="controls"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const defaultBands = [
+      { on: true,  type: "PK",  fc: 110,  gain: -5.8, q: 1.1 },
+      { on: true,  type: "PK",  fc: 220,  gain: 5.5,  q: 1.6 },
+      { on: true,  type: "PK",  fc: 3900, gain: 4.8,  q: 1.9 },
+      { on: false, type: "LSC", fc: 95,   gain: -4.0, q: 0.71 }
+    ];
+    let bands = JSON.parse(JSON.stringify(defaultBands));
+    const fs = 48000;
+
+    function biquadDb(type, fc, gainDb, q, freq) {
+      if (Math.abs(gainDb) < 1e-6) return 0;
+      const A = Math.pow(10, gainDb / 40);
+      const w0 = 2 * Math.PI * fc / fs;
+      const cosw0 = Math.cos(w0), sinw0 = Math.sin(w0);
+      const alpha = sinw0 / (2 * q);
+      let b0, b1, b2, a0, a1, a2;
+      if (type === "PK") {
+        b0 = 1 + alpha * A; b1 = -2 * cosw0; b2 = 1 - alpha * A;
+        a0 = 1 + alpha / A; a1 = -2 * cosw0; a2 = 1 - alpha / A;
+      } else if (type === "LSC") {
+        const sqA = Math.sqrt(A);
+        b0 = A * ((A + 1) - (A - 1) * cosw0 + 2 * sqA * alpha);
+        b1 = 2 * A * ((A - 1) - (A + 1) * cosw0);
+        b2 = A * ((A + 1) - (A - 1) * cosw0 - 2 * sqA * alpha);
+        a0 = (A + 1) + (A - 1) * cosw0 + 2 * sqA * alpha;
+        a1 = -2 * ((A - 1) + (A + 1) * cosw0);
+        a2 = (A + 1) + (A - 1) * cosw0 - 2 * sqA * alpha;
+      } else {
+        const sqA = Math.sqrt(A);
+        b0 = A * ((A + 1) + (A - 1) * cosw0 + 2 * sqA * alpha);
+        b1 = -2 * A * ((A - 1) + (A + 1) * cosw0);
+        b2 = A * ((A + 1) + (A - 1) * cosw0 - 2 * sqA * alpha);
+        a0 = (A + 1) - (A - 1) * cosw0 + 2 * sqA * alpha;
+        a1 = 2 * ((A - 1) - (A + 1) * cosw0);
+        a2 = (A + 1) - (A - 1) * cosw0 - 2 * sqA * alpha;
+      }
+      const w = 2 * Math.PI * freq / fs;
+      const cw1 = Math.cos(-w), sw1 = Math.sin(-w);
+      const cw2 = Math.cos(-2 * w), sw2 = Math.sin(-2 * w);
+      const nr = b0 + b1 * cw1 + b2 * cw2, ni = b1 * sw1 + b2 * sw2;
+      const dr = a0 + a1 * cw1 + a2 * cw2, di = a1 * sw1 + a2 * sw2;
+      return 10 * Math.log10((nr * nr + ni * ni) / (dr * dr + di * di));
+    }
+
+    // Simplified conceptual baseline curve (strictly labeled as demo)
+    function demoBase(f) {
+      return 60
+        + 6 * Math.exp(-Math.pow((Math.log10(f) - Math.log10(110)) / 0.14, 2))
+        - 8 * Math.exp(-Math.pow((Math.log10(f) - Math.log10(220)) / 0.12, 2))
+        - 7.5 * Math.exp(-Math.pow((Math.log10(f) - Math.log10(3900)) / 0.12, 2));
+    }
+
+    function renderControls() {
+      const box = document.getElementById("controls");
+      box.innerHTML = "";
+      bands.forEach((b, idx) => {
+        const div = document.createElement("div");
+        div.className = "band-card";
+        div.innerHTML = `
+          <div class="band-head">
+            <label><input type="checkbox" ${b.on ? "checked" : ""} data-i="${idx}" class="tog"> Фильтр ${idx + 1}</label>
+            <select data-i="${idx}" class="ftype">
+              <option value="PK" ${b.type === "PK" ? "selected" : ""}>PK (Peak)</option>
+              <option value="LSC" ${b.type === "LSC" ? "selected" : ""}>LSC (Low Shelf)</option>
+              <option value="HSC" ${b.type === "HSC" ? "selected" : ""}>HSC (High Shelf)</option>
+            </select>
+          </div>
+          <div class="row"><span>Freq: <b id="fc${idx}">${b.fc} Hz</b></span>
+            <input type="range" min="30" max="8000" step="10" value="${b.fc}" data-i="${idx}" class="fc"></div>
+          <div class="row"><span>Gain: <b id="gn${idx}">${b.gain > 0 ? "+" : ""}${b.gain} dB</b></span>
+            <input type="range" min="-10" max="10" step="0.1" value="${b.gain}" data-i="${idx}" class="gn"></div>
+          <div class="row"><span>Q: <b id="qv${idx}">${b.q}</b></span>
+            <input type="range" min="0.5" max="6" step="0.1" value="${b.q}" data-i="${idx}" class="qv"></div>
+        `;
+        box.appendChild(div);
+      });
+
+      box.querySelectorAll(".tog").forEach(el => el.onchange = e => { bands[e.target.dataset.i].on = e.target.checked; draw(); });
+      box.querySelectorAll(".ftype").forEach(el => el.onchange = e => { bands[e.target.dataset.i].type = e.target.value; draw(); });
+      box.querySelectorAll(".fc").forEach(el => el.oninput = e => {
+        const i = e.target.dataset.i; bands[i].fc = Number(e.target.value);
+        document.getElementById("fc" + i).textContent = bands[i].fc + " Hz"; draw();
+      });
+      box.querySelectorAll(".gn").forEach(el => el.oninput = e => {
+        const i = e.target.dataset.i; bands[i].gain = Number(e.target.value);
+        document.getElementById("gn" + i).textContent = (bands[i].gain > 0 ? "+" : "") + bands[i].gain.toFixed(1) + " dB"; draw();
+      });
+      box.querySelectorAll(".qv").forEach(el => el.oninput = e => {
+        const i = e.target.dataset.i; bands[i].q = Number(e.target.value);
+        document.getElementById("qv" + i).textContent = bands[i].q.toFixed(1); draw();
+      });
+    }
+
+    function draw() {
+      const c = document.getElementById("frCanvas");
+      const ctx = c.getContext("2d");
+      const W = c.width, H = c.height, padL = 55, padR = 20, padT = 25, padB = 35;
+      const pW = W - padL - padR, pH = H - padT - padB;
+      ctx.clearRect(0, 0, W, H);
+
+      const fx = f => padL + (Math.log10(f) - Math.log10(20)) / 3 * pW;
+      const dy = d => padT + (75 - d) / 35 * pH;
+
+      ctx.strokeStyle = "#2b3242"; ctx.lineWidth = 1;
+      for (let d = 40; d <= 75; d += 5) {
+        const y = dy(d); ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(W - padR, y); ctx.stroke();
+        ctx.fillStyle = "#8a96ad"; ctx.font = "11px Segoe UI"; ctx.fillText(d + " dB", 10, y + 4);
+      }
+      [20, 50, 100, 200, 500, 1000, 2000, 5000, 10000, 20000].forEach(f => {
+        const x = fx(f); ctx.beginPath(); ctx.moveTo(x, padT); ctx.lineTo(x, H - padB); ctx.stroke();
+        ctx.fillText(f >= 1000 ? (f / 1000) + "k" : f, x - 8, H - 14);
+      });
+
+      let maxBoost = -999;
+      const N = 350;
+      const basePts = [], postPts = [];
+      for (let i = 0; i <= N; i++) {
+        const f = 20 * Math.pow(1000, i / N);
+        let eq = 0;
+        bands.forEach(b => { if (b.on) eq += biquadDb(b.type, b.fc, b.gain, b.q, f); });
+        if (eq > maxBoost) maxBoost = eq;
+        basePts.push([fx(f), dy(demoBase(f))]);
+        postPts.push([fx(f), dy(demoBase(f) + eq)]);
+      }
+
+      // 60 dB flat reference
+      ctx.strokeStyle = "#91e187"; ctx.setLineDash([6, 4]); ctx.lineWidth = 1.8;
+      ctx.beginPath(); ctx.moveTo(padL, dy(60)); ctx.lineTo(W - padR, dy(60)); ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Demo baseline
+      ctx.strokeStyle = "#7a859e"; ctx.lineWidth = 2;
+      ctx.beginPath(); basePts.forEach((p, idx) => idx === 0 ? ctx.moveTo(p[0], p[1]) : ctx.lineTo(p[0], p[1])); ctx.stroke();
+
+      // Post-EQ
+      ctx.strokeStyle = "#00d4ff"; ctx.lineWidth = 3;
+      ctx.beginPath(); postPts.forEach((p, idx) => idx === 0 ? ctx.moveTo(p[0], p[1]) : ctx.lineTo(p[0], p[1])); ctx.stroke();
+
+      const userPre = Number(document.getElementById("userPreamp").value);
+      const reqPre = Math.min(0, -maxBoost - 2.0);
+      const margin = -userPre - maxBoost;
+      document.getElementById("maxBoostVal").textContent = (maxBoost >= 0 ? "+" : "") + maxBoost.toFixed(2) + " dB";
+      document.getElementById("reqPreampVal").textContent = reqPre.toFixed(1) + " dB";
+      const st = document.getElementById("clipStatus");
+      if (margin < 0) {
+        st.textContent = "КЛИППИНГ (" + margin.toFixed(2) + " dB)"; st.className = "stat-val warn";
+      } else if (margin < 2.0) {
+        st.textContent = "Мало запаса (+" + margin.toFixed(2) + " dB)"; st.className = "stat-val";
+      } else {
+        st.textContent = "OK (+" + margin.toFixed(2) + " dB)"; st.className = "stat-val ok";
+      }
+      document.getElementById("userPreampLbl").textContent = userPre.toFixed(1) + " dB";
+    }
+
+    document.getElementById("userPreamp").oninput = draw;
+    document.getElementById("autoPreampBtn").onclick = () => {
+      let maxBoost = 0;
+      for (let i = 0; i <= 400; i++) {
+        const f = 20 * Math.pow(1000, i / 400);
+        let eq = 0; bands.forEach(b => { if (b.on) eq += biquadDb(b.type, b.fc, b.gain, b.q, f); });
+        if (eq > maxBoost) maxBoost = eq;
+      }
+      const rec = Math.max(-12, Math.min(0, Math.floor((-maxBoost - 2.0) * 10) / 10));
+      document.getElementById("userPreamp").value = rec.toFixed(1);
+      draw();
+    };
+    document.getElementById("resetBtn").onclick = () => {
+      bands = JSON.parse(JSON.stringify(defaultBands));
+      renderControls(); draw();
+    };
+
+    renderControls();
+    draw();
+  </script>
+</body>
+</html>

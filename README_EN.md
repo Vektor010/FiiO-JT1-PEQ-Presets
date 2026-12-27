@@ -2,43 +2,58 @@
 
 <img src="assets/hero_banner.png" width="100%" alt="FiiO JT1 PEQ Presets — CS2, Daily & Music Reference"/>
 
-# 🎧 FiiO / JadeAudio JT1 — Verified PEQ Presets & Acoustic Audit
+# 🎧 FiiO / JadeAudio JT1 — PEQ Presets, Learning Hub & AI Knowledge Base
 
-**Measurement-backed Parametric EQ profiles for FiiO JT1**  
+**Measurement-backed Parametric EQ profiles for FiiO JT1 + beginner learning system and AI agent training base**  
 *Measurements: `GadgetryTech (KB006x Pinna Clone)` | Math: `RBJ Biquad` (48 / 96 / 192 kHz) | Target DAC/Amp: `Topping DX1 II` & `Equalizer APO`*
 
 <br/>
 
 [![Русский](https://img.shields.io/badge/Язык-Русский-A78BFA?style=for-the-badge&labelColor=080D18)](README.md)
 [![English](https://img.shields.io/badge/Language-English-42DDF5?style=for-the-badge&labelColor=080D18)](README_EN.md)
-[![Version](https://img.shields.io/badge/Version-v3.0.0-43D9A3?style=for-the-badge&labelColor=080D18)](#-3-final-peq-profiles)
+[![For Beginners](https://img.shields.io/badge/Beginners-Guide-43D9A3?style=for-the-badge&labelColor=080D18)](docs/BEGINNER_GUIDE.md)
+[![Interactive PEQ](https://img.shields.io/badge/Interactive-PEQ_Demo-00D4FF?style=for-the-badge&labelColor=080D18)](docs/index.html)
+[![AI Knowledge Base](https://img.shields.io/badge/AI_Training-Knowledge_Base-FFA826?style=for-the-badge&labelColor=080D18)](docs/ai-training/AI_AGENT_GUIDE.md)
 
 </div>
 
 ---
 
-## 🎯 Architecture & Target Philosophy
+## 🌱 For Beginners
 
-- **`01_CS2_Competitive.txt`** — Dedicated competitive FPS tuning (not a copy of Harman or KEMAR DF): reduces subbass/midbass explosion masking while restoring `220 Hz` and `3.9 kHz` clarity without gunshot harshness.
-- **`02_Daily_Twitch_YouTube.txt`** — `Harman 2018 AE/OE` adapted for long-term fatigue-free speech, streams, and videos.
-- **`03_Music_Reference.txt`** — `Harman 2018 AE/OE` reference for controlled subbass, clean lower mids, natural vocal/instrument timbre, and smooth treble.
+If you are new to frequency response (FR) graphs and Parametric EQ (PEQ), start with our visual guide ([`docs/BEGINNER_GUIDE.md`](docs/BEGINNER_GUIDE.md)) and interactive RBJ Biquad demo ([`docs/index.html`](docs/index.html)):
 
-### Acoustic Safeguards Applied:
-- **No narrow-notch overcompensation:** the narrow cup resonance dip at `680 Hz` (`-6.16 dB`, half-width `0.31 oct`, `Q ~ 4.60`) and the narrow treble dip at `9300 Hz` (`-13.33 dB`, `0.20 oct`, `Q ~ 7.16`) are left unboosted.
-- **No EQ above `8 kHz`:** high-frequency pinna/cup shifts create up to `+5.62 dB` L/R variance at `10 kHz` on `KB006x`.
-- **No blind L/R channel compensation** from a single rig sample.
-- **Target curve notes:** `KEMAR DF (KB006x)` is **not** a flat horizontal line (it includes pinna/ear-canal gain around `2.5–3 kHz`). In Olive/Welti AES 2013–2015 research, the **Sennheiser HD 518** served as a neutralized virtual-headphone replicator platform for blind A/B tests, not as a sound target itself.
+1. **Reading an FR Graph:** Left (`20 Hz`) is deep bass, right (`20 kHz`) is high treble. The dB axis shows **relative tonal balance** (normalized to `60 dB @ 500 Hz`), not real-world ear SPL.
+2. **Choosing a Profile (no single preset is "best for everyone"):**
+   - **CS2 / Competitive FPS:** [`presets/01_CS2_Competitive.txt`](presets/01_CS2_Competitive.txt) — reduces explosion masking (`95–110 Hz`) and restores footstep/reload clarity (`220 Hz`, `3.9 kHz`).
+   - **Daily / Twitch / YouTube:** [`presets/02_Daily_Twitch_YouTube.txt`](presets/02_Daily_Twitch_YouTube.txt) — `Harman 2018` adapted for natural, fatigue-free voices.
+   - **Music Reference:** [`presets/03_Music_Reference.txt`](presets/03_Music_Reference.txt) — `Harman 2018 AE/OE` target for balanced timbre, controlled sub-bass, and smooth treble.
+3. **Interactive Demo & Visual Lessons:** see [`images/edu/`](images/edu/01_How_To_Read_FR_and_Bands.png) and [`docs/index.html`](docs/index.html) (educational RBJ Biquad demo, not a new JT1 measurement).
 
 ---
 
-## 🎛 3 Final PEQ Profiles
+## 🎛 Profile Comparison & Verified Math
 
-| Profile | File | Preamp | MaxBoost (48 kHz) | Clipping Margin (48/96/192 kHz) |
+<img src="images/04_Profiles_Comparison.png" width="100%" alt="Comparison of all three FiiO JT1 PEQ profiles"/>
+
+Preamp values are strictly derived from the locked filters using this project's internal `2.0 dB` headroom methodology (`Preamp = -MaxBoost - 2.0 dB`). See [`PEQ_METHODOLOGY.md`](PEQ_METHODOLOGY.md) and [`PRESET_CHANGE_POLICY.md`](PRESET_CHANGE_POLICY.md).
+
+| Profile | File | Preamp (derived) | MaxBoost (48 kHz) | Clipping Margin (48 / 96 / 192 kHz) |
 | :--- | :--- | :--- | :--- | :--- |
-| `01 CS2 Competitive` | [`01_CS2_Competitive.txt`](presets/01_CS2_Competitive.txt) | `-7.0 dB` | `+4.906 dB @ 3904.2 Hz` | `+2.094 / +2.113 / +2.117 dB` |
-| `02 Daily / Twitch / YouTube` | [`02_Daily_Twitch_YouTube.txt`](presets/02_Daily_Twitch_YouTube.txt) | `-6.5 dB` | `+4.441 dB @ 3910.9 Hz` | `+2.059 / +2.081 / +2.086 dB` |
-| `03 Music Reference` | [`03_Music_Reference.txt`](presets/03_Music_Reference.txt) | `-7.3 dB` | `+5.250 dB @ 4006.6 Hz` | `+2.050 / +2.066 / +2.070 dB` |
+| `01 CS2 Competitive` | [`01_CS2_Competitive.txt`](presets/01_CS2_Competitive.txt) | **`-7.0 dB`** | `+4.906 dB @ 3904.2 Hz` | **`+2.094 / +2.113 / +2.117 dB`** |
+| `02 Daily / Twitch / YouTube` | [`02_Daily_Twitch_YouTube.txt`](presets/02_Daily_Twitch_YouTube.txt) | **`-6.5 dB`** | `+4.441 dB @ 3910.9 Hz` | **`+2.059 / +2.081 / +2.086 dB`** |
+| `03 Music Reference` | [`03_Music_Reference.txt`](presets/03_Music_Reference.txt) | **`-7.3 dB`** | `+5.250 dB @ 4006.6 Hz` | **`+2.050 / +2.066 / +2.070 dB`** |
 
-Preamp values are strictly derived from the locked filters using this project's internal 2.0 dB headroom methodology (`Preamp = -MaxBoost - 2.0 dB`); see [`PEQ_METHODOLOGY.md`](PEQ_METHODOLOGY.md) and [`PRESET_CHANGE_POLICY.md`](PRESET_CHANGE_POLICY.md).  
-Verification script: [`verify_peq.py`](verify_peq.py).  
-Note: Topping DX1 II supports onboard PEQ up to **192 kHz** (bypass occurs only above 192 kHz). Real-world listening and hardware verification on your specific unit remain essential.
+- **Why Preamp matters:** positive filter gains can push digital peaks past `0 dBFS` (clipping). Negative Preamp shifts the entire signal down without altering tonal balance. Changing Preamp from `-6.5 dB` to `-5.5 dB` only raises overall level by ~`1 dB` and reduces clipping margin without improving frequency balance.
+- **Acoustic safeguards:** narrow resonance dips (`680 Hz`, `9.3 kHz`) are left unboosted; no EQ is applied above `8 kHz`; `KEMAR DF (KB006x)` is not a flat horizontal line; in Olive/Welti AES 2013–2015 tests, the **Sennheiser HD 518** was used as a neutralized virtual-headphone replicator rather than a target standard.
+
+---
+
+## 🤖 AI Agent Training Knowledge Base
+
+The [`docs/ai-training/`](docs/ai-training/AI_AGENT_GUIDE.md) directory provides a complete, headphone-agnostic 17-step workflow for future AI agents:
+- Entry point: [`docs/ai-training/AI_AGENT_GUIDE.md`](docs/ai-training/AI_AGENT_GUIDE.md)
+- Universal prompt template (no hardcoded JT1 filters): [`docs/ai-training/PROMPT_TEMPLATE_NEW_HEADPHONES.md`](docs/ai-training/PROMPT_TEMPLATE_NEW_HEADPHONES.md)
+
+Verification script: [`verify_peq.py`](verify_peq.py) | Chart generator: [`scripts/generate_charts.ps1`](scripts/generate_charts.ps1).  
+**Topping DX1 II note:** onboard PEQ is supported up to **`192 kHz`** (bypass occurs only above `192 kHz`). Real-world listening and hardware verification on `FiiO JT1 + Topping DX1 II`: `[NOT RUN]`.
