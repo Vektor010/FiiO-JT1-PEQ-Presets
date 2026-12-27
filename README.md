@@ -1,100 +1,234 @@
-<p align="right">
-  <b>🇷🇺 Русский</b> &bull; <a href="README_EN.md"><b>🇺🇸 English</b></a>
-</p>
-
 <div align="center">
 
-# 🎧 FiiO / JadeAudio JT1 — PEQ Presets (v2.0)
+<img src="assets/hero_banner.png" width="100%" alt="FiiO JT1 PEQ Presets — Harman 2018, Bass & CS2 Footsteps"/>
 
-[![Release](https://img.shields.io/badge/Release-v2.0.0-10B981?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Vektor010/FiiO-JT1-PEQ-Presets/releases/latest)
-[![Telegram](https://img.shields.io/badge/Telegram-NexCore_PC-26A5E4?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/nexcorepc)
-[![FiiO](https://img.shields.io/badge/Headphones-FiiO_JT1-black?style=for-the-badge)](https://www.fiio.com/)
-[![Topping](https://img.shields.io/badge/DAC-Topping_DX1_II-blue?style=for-the-badge)](https://home.toppingaudio.com/)
-[![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](#)
+# 🎧 FiiO / JadeAudio JT1 — Ultimate PEQ Presets & Audio Guide
 
-*Обновлённые пресеты параметрического эквалайзера (PEQ) для 3 слотов памяти **Topping DX1 II** и **Equalizer APO**, построенные по реальным замерам **FiiO x JadeAudio JT1** на стенде `GadgetryTech (KB006x)`.*
+**Точные, проверенные на реальных замерах пресеты эквалайзера (PEQ) для FiiO JT1 + полный гайд для новичков**  
+*Уберите глухой бубнёж, верните живые голоса для Twitch/Discord, услышьте шаги в CS2 и раскройте 50-мм драйверы на максимум через Topping DX1 II или Equalizer APO.*
 
-[⬇️ Пресеты и графики](#-3-пресета-под-3-сейва) • [📊 Что исправлено в JT1](#-что-показали-замеры-fiio-jt1) • [📖 Установка (Topping / APO)](#-инструкция-по-установке) • [⚠️ Почему EQ может не работать](#️-важно-почему-эквалайзер-может-не-работать)
+<br/>
+
+[![Русский](https://img.shields.io/badge/Язык-Русский-A78BFA?style=for-the-badge&labelColor=080D18)](README.md)
+[![English](https://img.shields.io/badge/Language-English-42DDF5?style=for-the-badge&labelColor=080D18)](README_EN.md)
+[![Release](https://img.shields.io/badge/Version-v2.0.0-43D9A3?style=for-the-badge&labelColor=080D18)](#-3-пресета-под-3-сейва)
+[![Headphones](https://img.shields.io/badge/Headphones-FiiO_JT1-568CFF?style=for-the-badge&labelColor=080D18)](#-минусы-fiio-jt1-из-коробки-и-как-их-исправить)
+[![DAC](https://img.shields.io/badge/DAC-Topping_DX1_II-42DDF5?style=for-the-badge&labelColor=080D18)](#-установка-topping-dx1-ii--equalizer-apo)
+[![License: MIT](https://img.shields.io/badge/License-MIT-568CFF?style=for-the-badge&labelColor=080D18)](#)
 
 </div>
 
 ---
 
-## 📊 Что показали замеры FiiO JT1 (и почему старые пресеты удалены)
+## 📑 Содержание
 
-Старые пресеты в репозитории были удалены, так как они почти не исправляли реальные провалы АЧХ. По усреднённому замеру **FiiO x JadeAudio JT1 (AVG)** на [gadgetrytech.squig.link](https://gadgetrytech.squig.link/headsets/?share=Harman_2018_Target,FiiO_JT1) против эталона **Harman 2018 Target** у стоковых наушников есть 4 чёткие проблемы:
+1. [Что это за проект и что дают пресеты?](#-что-это-за-проект-и-что-дают-пресеты)
+2. [Минусы FiiO JT1 из коробки (и как их исправить)](#-минусы-fiio-jt1-из-коробки-и-как-их-исправить)
+3. [Анимация сравнения 3 пресетов (GIF)](#-анимация-сравнения-3-пресетов)
+4. [3 готовых пресета под 3 сейва (Twitch / Bass / CS2)](#-3-пресета-под-3-сейва)
+5. [Как дополнительно улучшить FiiO JT1 (железо и моды)](#-как-дополнительно-улучшить-fiio-jt1)
+6. [Установка: Topping DX1 II (WebHID) и Equalizer APO](#-установка-topping-dx1-ii--equalizer-apo)
+7. [Важно: почему эквалайзер может не работать (192 кГц Bypass)](#-важно-почему-эквалайзер-может-не-работать)
+8. [Как проверить на себе (слепой тест EQ A/B)](#-как-проверить-на-себе-слепой-тест-eq-ab)
+9. [Словарь аудиофила для новичков простыми словами](#-словарь-аудиофила-для-новичков)
+10. [Теги и контакты](#-search-tags-topics)
 
-1. **Горб на мидбасе (`80–130 Гц`, +6…+7 дБ выше Harman)** — даёт гул и эффект «бочки», который маскирует голоса и шаги в играх.
-2. **Глубокая яма на нижней середине (`200–250 Гц`, около -6 дБ)** — голоса и инструменты звучат «тонко» и отдалённо.
-3. **Узкий провал на `670–690 Гц`** — дополнительная просадка в теле вокала.
-4. **Провал в зоне присутствия (`3,5–4,5 кГц`)** — именно в этом диапазоне находятся **шаги, перезарядки в CS2** и разборчивость речи.
+---
 
-> **Важно про диапазон выше 8,4 кГц:** на графиках узкие провалы в районе `9,3 кГц` и `14 кГц` не трогаются эквалайзером намеренно — это индивидуальные резонансы стенда/ушного канала, и их подъём в плюс на реальных ушах даёт только резкий звон.
+## 🎯 Что это за проект и что дают пресеты?
+
+Большинство наушников из магазина звучат криво: одни бубнят на басах, другие проваливают голос, третьи режут слух на высоких частотах. **FiiO / JadeAudio JT1** — отличные бюджетные полноразмерные наушники с 50-мм драйвером, но «из коробки» у них есть серьёзные перекосы по частотам.
+
+В этом репозитории собраны **3 точных пресета параметрического эквалайзера (PEQ)**, построенные по реальным лабораторным замерам **FiiO x JadeAudio JT1 (AVG)** на стенде `GadgetryTech (KB006x)` против эталонной кривой **Harman 2018 Target**.
+
+### Что изменится после настройки:
+- **Twitch / YouTube / Discord:** уйдёт гулкая «бочка» на мужских голосах, речь станет близкой, живой и разборчивой.
+- **CS2 / Шутеры:** исчезнет лишний жир на басах, из-за которого взрывы гранат и стрельба заглушают шаги и перезарядки.
+- **Музыка:** бас станет глубоким, плотным и быстрым, перестанет наползать на вокал и гитары, появится чёткое разделение инструментов.
+
+---
+
+## 🔍 Минусы FiiO JT1 из коробки (и как их исправить)
+
+На графиках замеров [gadgetrytech.squig.link](https://gadgetrytech.squig.link/headsets/?share=Harman_2018_Target,FiiO_JT1) у стоковых **FiiO JT1** (зелёная линия) видны 4 конкретных недостатка:
+
+| Частота | Проблема в стоке | Как это слышно ушами | Как мы это исправили |
+| :--- | :--- | :--- | :--- |
+| **`80–130 Гц`** | **Горб +6…+7 дБ** выше нормы | Гул, «бочка», бас забивает речь и шаги в CS2 | Срезали точным фильтром **`-5…-6.4 дБ`** на `120–130 Гц` |
+| **`200–250 Гц`** | **Глубокая яма -6 дБ** | Голосам не хватает плотности и тела | Подняли **`+7.5…+8.7 дБ`** на `220 Гц` |
+| **`670–690 Гц`** | **Узкий провал -4…-5 дБ** | Провал в середине, вокал звучит чуть глуховато | Заполнили **`+4…+4.8 дБ`** на `690 Гц` |
+| **`3,5–4,5 кГц`** | **Провал в зоне присутствия** | Хуже слышны шаги в CS2 и детали в музыке | Подняли **`+6.5…+8.5 дБ`** на `3800 Гц` |
+
+> **Почему не трогаем частоты выше 8,4 кГц?** Узкие ямы на `9,3 кГц` и `14 кГц` — это физические резонансы от формы стенда/ушной раковины. У разных людей они сдвигаются, поэтому поднимать их эквалайзером вредно — появится резкий звон.
+
+---
+
+## 🎬 Анимация сравнения 3 пресетов
+
+*На графике: **зелёная линия** — сток FiiO JT1, **серый пунктир** — эталон Harman 2018, **красная линия** — итоговый звук с выбранным пресетом.*
+
+<div align="center">
+<img src="assets/eq_presets_preview.gif" width="90%" alt="FiiO JT1 EQ Presets Comparison GIF"/>
+</div>
 
 ---
 
 ## 🎶 3 пресета под 3 сейва
 
-Все файлы лежат в папке [`/presets`](./presets/) и содержат не более 10 полос (полностью совместимы с памятью **Topping DX1 II** / **Topping Tune** и **Equalizer APO**).
-
-> На графиках ниже: **зелёная линия** — сток FiiO JT1, **серый пунктир** — эталон Harman 2018, **красная линия** — итоговый звук с пресетом.
-
----
+Все файлы лежат в папке [`/presets`](./presets/). В каждом не более **10 полос**, поэтому они идеально помещаются в **3 слота памяти ЦАПа Topping DX1 II** (и работают в **Equalizer APO**).
 
 ### 1. [`1_FiiO_JT1_Twitch_Harman.txt`](./presets/1_FiiO_JT1_Twitch_Harman.txt) — Твич / YouTube / Универсальный
-Выравнивает FiiO JT1 максимально близко к эталону **Harman 2018** от `20 Гц` до `6 кГц`: убирает гул на `120 Гц`, вытаскивает провалы на `220 Гц` и `690 Гц`, поднимает разборчивость на `3,8 кГц`. Голоса звучат чисто, естественно и без усталости.
+*Выравнивает JT1 максимально близко к эталону **Harman 2018** от `20 Гц` до `6 кГц`. Идеально для стримов, фильмов, Discord и любой музыки.*
 
-![График пресета 1 - Твич и Harman 2018](./images/1_twitch_harman.png)
+<details>
+<summary><b>Показать параметры и график пресета №1</b></summary>
+<br/>
+
+```text
+Preamp: -8.0 dB
+Filter 1: ON PK Fc 54 Hz Gain 2.9 dB Q 3.9
+Filter 2: ON PK Fc 56 Hz Gain -3.4 dB Q 0.5
+Filter 3: ON PK Fc 87 Hz Gain -1.7 dB Q 3.0
+Filter 4: ON PK Fc 120 Hz Gain -6.4 dB Q 1.7
+Filter 5: ON PK Fc 220 Hz Gain 8.7 dB Q 2.0
+Filter 6: ON PK Fc 310 Hz Gain 1.0 dB Q 3.9
+Filter 7: ON PK Fc 690 Hz Gain 4.8 dB Q 5.6
+Filter 8: ON PK Fc 1100 Hz Gain -2.1 dB Q 1.5
+Filter 9: ON PK Fc 2500 Hz Gain -3.5 dB Q 3.0
+Filter 10: ON PK Fc 3800 Hz Gain 7.2 dB Q 2.9
+```
+
+<img src="images/1_twitch_harman.png" width="100%" alt="Preset 1 Twitch Harman Graph"/>
+</details>
 
 ---
 
-### 2. [`2_FiiO_JT1_Bass_Music.txt`](./presets/2_FiiO_JT1_Bass_Music.txt) — Басс / Музыка
-Сохраняет ровную середину и чистый вокал (без провалов на `220` и `690 Гц`), но добавляет широкую низкочастотную полку **`LSC 85 Hz +4.5 dB`** с подчисткой гула на `125 Гц` (`-5.0 dB`). Глубокий качающий саббас без наезда на вокал и гитары.
+### 2. [`2_FiiO_JT1_Bass_Music.txt`](./presets/2_FiiO_JT1_Bass_Music.txt) — Басс / Музыка (кач без мути)
+*Середина и вокал остаются чистыми, а глубокий саббас поднят широкой полкой **`LSC 85 Hz +4.5 dB`** при одновременном срезе гула на `125 Гц`. Качает мощно, но не превращает звук в кашу.*
 
-![График пресета 2 - Басс и Музыка](./images/2_bass_music.png)
+<details>
+<summary><b>Показать параметры и график пресета №2</b></summary>
+<br/>
+
+```text
+Preamp: -8.0 dB
+Filter 1: ON LSC Fc 85 Hz Gain 4.5 dB Q 0.71
+Filter 2: ON PK Fc 125 Hz Gain -5.0 dB Q 1.5
+Filter 3: ON PK Fc 220 Hz Gain 8.0 dB Q 2.0
+Filter 4: ON PK Fc 690 Hz Gain 4.5 dB Q 5.0
+Filter 5: ON PK Fc 1100 Hz Gain -2.0 dB Q 1.5
+Filter 6: ON PK Fc 2500 Hz Gain -3.5 dB Q 3.0
+Filter 7: ON PK Fc 3800 Hz Gain 6.5 dB Q 2.9
+```
+
+<img src="images/2_bass_music.png" width="100%" alt="Preset 2 Bass Music Graph"/>
+</details>
 
 ---
 
-### 3. [`3_FiiO_JT1_CS2_Steps.txt`](./presets/3_FiiO_JT1_CS2_Steps.txt) — CS2 / Шутеры (шаги)
-Убирает лишний низ ниже `140 Гц` (`LSC 110 Hz -7.0 dB` + `PK 130 Hz -4.0 dB`), чтобы взрывы гранат и выстрелы не глушили тихие звуки, выравнивает речь тиммейтов (`220` / `690 Гц`), усиливает зону шагов на `3,8 кГц` (`+8.5 dB`) и слегка смягчает резкость на `5,8 кГц` (`-2.5 dB`).
+### 3. [`3_FiiO_JT1_CS2_Steps.txt`](./presets/3_FiiO_JT1_CS2_Steps.txt) — CS2 / Шутеры (фокус на шаги)
+*Прибирает лишний низ до `140 Гц`, чтобы взрывы, смоки и стрельба не глушили тихие звуки. Выравнивает речь тиммейтов и поднимает зону шагов на `3,8 кГц` (`+8.5 dB`), одновременно убирая резкость на `5,8 кГц`.*
 
-![График пресета 3 - CS2 Шаги](./images/3_cs2_steps.png)
+<details>
+<summary><b>Показать параметры и график пресета №3</b></summary>
+<br/>
+
+```text
+Preamp: -8.5 dB
+Filter 1: ON LSC Fc 110 Hz Gain -7.0 dB Q 0.71
+Filter 2: ON PK Fc 130 Hz Gain -4.0 dB Q 1.5
+Filter 3: ON PK Fc 220 Hz Gain 7.5 dB Q 2.0
+Filter 4: ON PK Fc 690 Hz Gain 4.0 dB Q 5.0
+Filter 5: ON PK Fc 1100 Hz Gain -2.0 dB Q 1.5
+Filter 6: ON PK Fc 2500 Hz Gain -2.5 dB Q 3.0
+Filter 7: ON PK Fc 3800 Hz Gain 8.5 dB Q 2.5
+Filter 8: ON PK Fc 5800 Hz Gain -2.5 dB Q 4.0
+```
+
+<img src="images/3_cs2_steps.png" width="100%" alt="Preset 3 CS2 Steps Graph"/>
+</details>
 
 ---
 
-## 🚀 Инструкция по установке
+## 🛠️ Как дополнительно улучшить FiiO JT1
 
-### Вариант А: В память ЦАПа Topping DX1 II (3 сейва, работает без программ в Windows)
-1. Установите драйвер **Topping USB Audio Driver** с [официального сайта Topping](https://www.toppingaudio.com/download) и перезагрузите ПК.
+1. **Балансный кабель 4.4 мм (под Topping DX1 II):** у FiiO JT1 кабель заходит в обе чашки (два `3.5 мм`). Если подключить их через балансный кабель `4.4 мм`, DX1 II выдаст до **1000 мВт** вместо ~510–800 мВт на `3.5 мм` — запас громкости вырастет на 4–6 дБ, что полностью компенсирует любой отрицательный `Preamp`.
+2. **Замена амбушюр:** более глубокие и плотные амбушюры (велюр или гибрид) уменьшают эффект «бочки», уши не упираются в сетку динамика и меньше потеют при долгих катках.
+3. **Не бойтесь крутить под себя:** если хочется больше баса в 1-м или 2-м пресете, просто добавьте к `Filter 1` ещё `+1.5…+2.5 dB`.
+
+---
+
+## 🚀 Установка: Topping DX1 II + Equalizer APO
+
+### Вариант А: В память ЦАПа Topping DX1 II (3 сейва, работает без софта в фоне)
+1. Скачайте драйвер **Topping USB Audio Driver** с [официального сайта Topping](https://www.toppingaudio.com/download) и перезагрузите ПК.
 2. В Windows (`Win + R` ➔ `mmsys.cpl`) откройте свойства **Topping DX1 II** ➔ вкладка `Дополнительно` ➔ поставьте **`24 бит, 96000 Гц`** (или `48000 Гц`).
-3. Откройте в Chrome/Edge панель **[home.toppingaudio.com](https://home.toppingaudio.com/)** (или десктопную **Topping Tune**), нажмите **Connect** и выберите ваш ЦАП.
-4. Перейдите в **PEQ**, включите **`PEQ: ON`**, импортируйте по очереди 3 файла из [`/presets`](./presets/) в слоты 1, 2 и 3 и сохраните (**Save to Device**).
+3. Откройте в Chrome / Edge веб-панель **[home.toppingaudio.com](https://home.toppingaudio.com/)** (или программу **Topping Tune**), нажмите **Connect** и выберите ЦАП.
+4. Перейдите в раздел **PEQ**, включите **`PEQ: ON`**, загрузите 3 файла из [`/presets`](./presets/) в слоты 1, 2 и 3 и нажмите **Save to Device**.
 
-### Вариант Б: Через Equalizer APO (для любого источника)
-1. Скачайте **Equalizer APO** с [SourceForge](https://sourceforge.net/projects/equalizerapo/).
+### Вариант Б: Через Equalizer APO (для любой звуковой карты / встройки)
+1. Скачайте **Equalizer APO** с официального [SourceForge](https://sourceforge.net/projects/equalizerapo/).
 2. При установке в окне **Configurator** отметьте ваше устройство вывода и перезагрузите ПК.
-3. Откройте `C:\Program Files\EqualizerAPO\config\config.txt`, вставьте содержимое нужного `.txt` файла из [`/presets`](./presets/) и сохраните (`Ctrl + S`).
+3. Откройте `C:\Program Files\EqualizerAPO\config\config.txt`, вставьте текст нужного пресета и нажмите **`Ctrl + S`** (применяется мгновенно).
 
 ---
 
-## ⚠️ ВАЖНО: Почему эквалайзер в Topping может «не работать»
+## ⚠️ Важно: почему эквалайзер может не работать
 
-> ⛔ **Проблема:** Если в настройках звука Windows выбрано `192000 Гц` или `384000 Гц`, встроенный DSP-процессор ЦАПа **автоматически отключает эквалайзер (Bypass)**, и звук идёт без изменений.
+> ⛔ **Ошибка:** Если в настройках звука Windows выбрано **`192000 Гц` или `384000 Гц`**, встроенный DSP-процессор ЦАПа Topping **автоматически отключает эквалайзер (Bypass)**, и звук идёт без изменений!
 >
-> ✅ **Решение:** Поставьте в Windows **`24 бит, 96000 Гц`** (или `48000 Гц`) — эквалайзер сразу начнёт работать.
+> ✅ **Решение:** Поставьте в Windows **`24 бит, 96000 Гц`** (или `48000 Гц`) — разницы в качестве нет, но пресеты сразу оживут.
 
 ### Рекомендуемые настройки драйвера Topping:
-* **PCM Filter:** `< F-6 Minimum Phase Fast Roll-Off >` — наиболее естественная передача атак без пред-эха.
-* **Щелчки при запуске Discord / браузера:** в `Topping USB Audio Device Control Panel` (вкладка `Options`) выберите `Streaming` ➔ **`Always On`**.
+- **PCM Filter:** `< F-6 Minimum Phase Fast Roll-Off >` — наиболее естественная передача атак без пред-эха.
+- **Щелчки при запуске Discord / браузера:** в `Topping USB Audio Device Control Panel` (значок «T» в трее) ➔ вкладка `Options` ➔ `Streaming` ➔ **`Always On`**.
+
+---
+
+## 🧪 Как проверить на себе (слепой тест EQ A/B)
+
+Не верьте на слово — проверьте вслепую:
+1. Выключите эквалайзер в `config.txt` / на ЦАПе.
+2. Загрузите свой любимый трек в **FLAC** и наши 3 `.txt` пресета на оффлайн-странице **EQ A/B** (или через [autoeq.app](https://autoeq.app/) / [gadgetrytech.squig.link](https://gadgetrytech.squig.link/)).
+3. Включите **Level match (выравнивание громкости)** и **Blind test (слепой тест)** — так вы выберете лучший звук без самообмана от разной громкости.
+
+---
+
+## 📖 Словарь аудиофила для новичков
+
+Если вы впервые настраиваете звук, вот расшифровка всех терминов простыми словами:
+
+| Термин | Что это значит простыми словами |
+| :--- | :--- |
+| **АЧХ (FR)** | График громкости разных частот от баса (`20 Гц`) до самых высоких (`20 000 Гц`). Показывает характер наушников. |
+| **Harman Target** | Научно выведенный стандарт «идеальной» АЧХ, который в слепых тестах нравится большинству слушателей (чуть приподнятый чистый бас + ровная середина). |
+| **PEQ (Параметрический EQ)** | Умный эквалайзер: в отличие от обычных ползунков в плеере, позволяет выбрать точную частоту (`Hz`), силу (`Gain`) и ширину захвата (`Q`). |
+| **Q-фактор (Добротность)** | Ширина горба или ямы: `Q 0.7` — широкая плавная волна (захватывает много частот), `Q 5.0` — узкая иголка (правит одну конкретную частоту). |
+| **Preamp и Клиппинг** | Если поднять какую-то частоту в плюс (например `+8 дБ`), цифровой сигнал может упереться в потолок и начать **хрипеть (клиппинг)**. `Preamp -8 dB` заранее опускает общую громкость, чтобы хрипов не было (громкость просто возвращается ручкой ЦАПа). |
+| **PK / LSC / HSC** | Типы фильтров: **PK (Peak)** — поднимает/опускает одну точку; **LSC (Low Shelf)** — поднимает/опускает весь бас полкой от указанной частоты и ниже; **HSC (High Shelf)** — то же самое для верхних частот. |
+| **Суббас vs Мидбас** | **Суббас (`20–60 Гц`)** — глубокий гул, который чувствуется телом/дрожью. **Мидбас (`60–150 Гц`)** — удар бочки; если его перебор, появляется глухая «бочка». |
+| **Сибилянты** | Неприятные резкие свистящие и шипящие звуки (`«с»`, `«ц»`, `«ш»`) в голосе и на тарелках в районе `5–8 кГц`. |
+| **Сцена и Позиционирование** | Насколько широким ощущается пространство вокруг головы и насколько точно в играх слышно, с какой стороны и на каком расстоянии идёт враг. |
+| **Баланс 4.4 мм vs 3.5 мм** | Раздельное подключение левого и правого каналов с удвоенным напряжением. На Topping DX1 II выход `4.4 мм` заметно громче обычного `3.5 мм`. *(Никогда не втыкайте обычные наушники в `4.4 мм` через переходник — можно сжечь усилитель!)* |
+| **Bypass DSP** | Режим обхода эквалайзера: ЦАП пропускает звук напрямую без обработки (включается сам при 192/384 кГц в Windows). |
+
+---
+
+## 🏷️ Search Tags (Topics)
+
+`fiio-jt1` · `jadeaudio-jt1` · `peq-presets` · `parametric-eq` · `equalizer-apo` · `topping-dx1-ii` · `topping-webhid` · `topping-tune` · `harman-target` · `squiglink` · `autoeq` · `cs2-sound` · `gaming-audio` · `footsteps-eq` · `audiophile-guide` · `nexcorepc` · `vektor010`
 
 ---
 
 <div align="center">
 
-### 📣 Telegram-канал — **NexCore PC**
+[![Telegram](https://img.shields.io/badge/Telegram-%40nexcorepc-080D18?style=for-the-badge&logo=telegram&logoColor=42DDF5)](https://t.me/nexcorepc/)
+[![YouTube](https://img.shields.io/badge/YouTube-%40Skylake159-080D18?style=for-the-badge&logo=youtube&logoColor=FF2E93)](https://www.youtube.com/@Skylake159/videos)
+[![Steam](https://img.shields.io/badge/Steam-159rus-080D18?style=for-the-badge&logo=steam&logoColor=A78BFA)](https://steamcommunity.com/id/159rus/)
+[![GitHub](https://img.shields.io/badge/GitHub-Vektor010-080D18?style=for-the-badge&logo=github&logoColor=42DDF5)](https://github.com/Vektor010)
 
-[![Telegram](https://img.shields.io/badge/Telegram-NexCore_PC_%7C_@nexcorepc-26A5E4?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/nexcorepc)
-
-Звук, пресеты ЦАП, настройка ПК и свежие релизы: **[https://t.me/nexcorepc](https://t.me/nexcorepc)**
+**⭐ Если пресеты и гайд помогли — поставь [Star](https://github.com/Vektor010/FiiO-JT1-PEQ-Presets/stargazers) и залетай в наш [Telegram](https://t.me/nexcorepc/)!**
 
 </div>
+
+<p align="center">Released under the <a href="LICENSE"><b>MIT License</b></a>.</p>
