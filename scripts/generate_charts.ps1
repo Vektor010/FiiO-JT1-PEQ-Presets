@@ -602,4 +602,68 @@ $cv.Bmp.Save((Join-Path $eduDir "00_How_To_Read_Preset_Chart.png"), [System.Draw
 $g.Dispose(); $cv.Bmp.Dispose()
 Write-Host "Saved 00_How_To_Read_Preset_Chart.png"
 
+# --- PART D: Bonus FiiO FT1 Music Reference Chart (1800x1200) ---
+$ft1LData = Parse-FR (Join-Path $measDir "FiiO_FT1_L.txt")
+$ft1RData = Parse-FR (Join-Path $measDir "FiiO_FT1_R.txt")
+$ft1Pts = New-Object System.Collections.Generic.List[object]
+for ($i = 0; $i -lt $freqs.Count; $i++) {
+    $f = $freqs[$i]
+    $avg = ((Interp-FR $ft1LData $f) + (Interp-FR $ft1RData $f)) / 2.0
+    $ft1Pts.Add([PSCustomObject]@{ F = $f; dB = $avg })
+}
+$ft1At500 = Interp-FR $ft1Pts 500.0
+$ft1Norm = New-Object System.Collections.Generic.List[double]
+$ft1NormPts = New-Object System.Collections.Generic.List[object]
+foreach ($pt in $ft1Pts) {
+    $v = $pt.dB - $ft1At500 + 60.0
+    $ft1Norm.Add($v)
+    $ft1NormPts.Add([PSCustomObject]@{ F = $pt.F; dB = $v })
+}
+$eqFT1 = Parse-EQ (Join-Path $profDir "ft1\FiiO_FT1_Music_Reference.txt")
+$ft1Post = New-Object System.Collections.Generic.List[double]
+for ($i = 0; $i -lt $freqs.Count; $i++) { $ft1Post.Add($ft1Norm[$i] + (Get-EqAt $eqFT1 $freqs[$i])) }
+function Get-FT1At([double]$f) { Interp-FR $ft1NormPts $f }
+
+$cv = New-Canvas 1800 1200 1.0; $g = $cv.G
+$padL = 95; $padT = 115; $plotW = 1655; $plotH = 925
+Draw-FRGrid $g $padL $padT $plotW $plotH 35 80 5 $true
+Draw-Series $g $freqs $hNorm   $cGreen 2.6 $true  $padL $padT $plotW $plotH 35 80 $false
+Draw-Series $g $freqs $ft1Norm $cStock 2.6 $false $padL $padT $plotW $plotH 35 80 $false
+Draw-Series $g $freqs $ft1Post $cCyan  3.8 $false $padL $padT $plotW $plotH 35 80 $true
+
+$ftPts = @(
+    @{ F=108.0;  BF=105.0;  BD=73.5; C=$cAmber; Role="Ударный бас: убран избыток, без гула и маскировки" },
+    @{ F=1850.0; BF=1450.0; BD=74.0; C=$cAmber; Role="Середина / вокал: сглажен навязчивый акцент" },
+    @{ F=3800.0; BF=2100.0; BD=50.5; C=$cCyan;  Role="Верхняя середина: возвращены детали и разборчивость" },
+    @{ F=6150.0; BF=4500.0; BD=42.5; C=$cCyan;  Role="Присутствие: выровнен провал без звона на 7.8 kHz" }
+)
+foreach ($pt in $ftPts) {
+    $sVal = Get-FT1At $pt.F; $hVal = Get-HarmanAt $pt.F; $pVal = $sVal + (Get-EqAt $eqFT1 $pt.F)
+    Draw-AutoDeltaArrow $g $pt.F $sVal $pVal $hVal $pt.BF $pt.BD $pt.Role $pt.C $padL $padT $plotW $plotH 35 80
+}
+$g.DrawString("FiiO FT1 — Music Reference (Бонус-профиль KB006x)", (New-Object System.Drawing.Font("Segoe UI Variable Display", 20, [System.Drawing.FontStyle]::Bold)), (New-Object System.Drawing.SolidBrush $cWhite), $padL, 20)
+$g.DrawString("Сравнение с эталоном Harman 2018 AE/OE (60 dB @ 500 Hz) | 7 полос, Preamp -6.2 dB (запас >= 2.08 dB), RMSE 1.50 dB", (New-Object System.Drawing.Font("Segoe UI Variable Text", 12)), (New-Object System.Drawing.SolidBrush $cMuted), $padL, 62)
+
+$lx = $padL + 20; $ly = $padT + $plotH - 112
+$g.FillRectangle((New-Object System.Drawing.SolidBrush ([System.Drawing.Color]::FromArgb(224, 16, 18, 24))), $lx, $ly, 390, 94)
+$g.DrawRectangle((New-Object System.Drawing.Pen $cBorder, 1), $lx, $ly, 390, 94)
+$legFT = @(
+    @{ L="Harman 2018 AE/OE Target (ориентир)"; C=$cGreen; D=$true },
+    @{ L="Stock FiiO FT1 (KB006x Avg L+R)"; C=$cStock; D=$false },
+    @{ L="With EQ (доработанный 7-полосный)"; C=$cCyan; D=$false }
+)
+for ($k = 0; $k -lt 3; $k++) {
+    $pen = New-Object System.Drawing.Pen $legFT[$k].C, 3.5
+    if ($legFT[$k].D) { $pen.DashStyle = [System.Drawing.Drawing2D.DashStyle]::Dash }
+    $cy = $ly + 19 + ($k * 28)
+    $g.DrawLine($pen, ($lx + 14), $cy, ($lx + 48), $cy)
+    $g.DrawString($legFT[$k].L, (New-Object System.Drawing.Font("Segoe UI Variable Text", 10.5)), (New-Object System.Drawing.SolidBrush $cWhite), ($lx + 58), ($cy - 9))
+}
+$g.FillRectangle((New-Object System.Drawing.SolidBrush ([System.Drawing.Color]::FromArgb(26, 30, 40))), $padL, 1094, $plotW, 78)
+$g.DrawRectangle((New-Object System.Drawing.Pen $cBorder, 1), $padL, 1094, $plotW, 78)
+$g.DrawString("Итог (7 полос): убран избыточный бас (30-215 Hz) и горб 1.85 kHz, выровнены провалы 3.8 и 6.15 kHz без провала на 5.15 kHz и без горба на 8 kHz (Preamp -6.2 dB).", (New-Object System.Drawing.Font("Segoe UI Variable Text", 11.5)), (New-Object System.Drawing.SolidBrush $cWhite), ($padL + 18), 1106)
+$cv.Bmp.Save((Join-Path $imgDir "FiiO_FT1_Music_Reference.png"), [System.Drawing.Imaging.ImageFormat]::Png)
+$g.Dispose(); $cv.Bmp.Dispose()
+Write-Host "Saved FiiO_FT1_Music_Reference.png"
+
 Write-Host "All charts regenerated strictly from repo_jt1/measurements and repo_jt1/presets."

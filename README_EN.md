@@ -48,6 +48,7 @@ Preamp values are strictly derived from the locked filters using this project's 
 
 - **Why Preamp matters:** positive filter gains can push digital peaks past `0 dBFS` (clipping). Negative Preamp shifts the entire signal down without altering tonal balance. Changing Preamp from `-6.5 dB` to `-5.5 dB` only raises overall level by ~`1 dB` and reduces clipping margin without improving frequency balance.
 - **Acoustic safeguards:** narrow resonance dips (`680 Hz`, `9.3 kHz`) are left unboosted; no EQ is applied above `8 kHz`; `KEMAR DF (KB006x)` is not a flat horizontal line; in Olive/Welti AES 2013–2015 tests, the **Sennheiser HD 518** was used as a neutralized virtual-headphone replicator rather than a target standard.
+- **Bonus FiiO FT1 Profile:** [`presets/ft1/FiiO_FT1_Music_Reference.txt`](presets/ft1/FiiO_FT1_Music_Reference.txt) (7 bands, `Preamp -6.2 dB`, `RMSE 1.50 dB` on `KB006x`) + [chart](images/FiiO_FT1_Music_Reference.png) — refined for `GadgetryTech KB006x` with clean bass shelf (`175 Hz`), `3.8 + 6.15 kHz` dip recovery, and `7.8 kHz` treble control.
 
 ---
 
