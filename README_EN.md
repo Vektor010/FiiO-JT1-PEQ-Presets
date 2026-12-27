@@ -28,7 +28,9 @@ If you are new to frequency response (FR) graphs and Parametric EQ (PEQ), start 
    - **CS2 / Competitive FPS:** [`presets/01_CS2_Competitive.txt`](presets/01_CS2_Competitive.txt) — reduces explosion masking (`95–110 Hz`) and restores footstep/reload clarity (`220 Hz`, `3.9 kHz`).
    - **Daily / Twitch / YouTube:** [`presets/02_Daily_Twitch_YouTube.txt`](presets/02_Daily_Twitch_YouTube.txt) — `Harman 2018` adapted for natural, fatigue-free voices.
    - **Music Reference:** [`presets/03_Music_Reference.txt`](presets/03_Music_Reference.txt) — `Harman 2018 AE/OE` target for balanced timbre, controlled sub-bass, and smooth treble.
-3. **Interactive Demo & Visual Lessons:** see [`images/edu/`](images/edu/01_How_To_Read_FR_and_Bands.png) and [`docs/index.html`](docs/index.html) (educational RBJ Biquad demo, not a new JT1 measurement).
+3. **Interactive Demo & Visual Lessons:** see [Preset Chart Cheat Sheet](images/edu/00_How_To_Read_Preset_Chart.png), [`images/edu/`](images/edu/01_How_To_Read_FR_and_Bands.png), and [`docs/index.html`](docs/index.html) (educational RBJ Biquad demo, not a new JT1 measurement).
+
+<img src="images/edu/00_How_To_Read_Preset_Chart.png" width="100%" alt="Beginner cheat sheet: how to read preset charts"/>
 
 ---
 
@@ -40,9 +42,9 @@ Preamp values are strictly derived from the locked filters using this project's 
 
 | Profile | File | Preamp (derived) | MaxBoost (48 kHz) | Clipping Margin (48 / 96 / 192 kHz) |
 | :--- | :--- | :--- | :--- | :--- |
-| `01 CS2 Competitive` | [`01_CS2_Competitive.txt`](presets/01_CS2_Competitive.txt) | **`-7.0 dB`** | `+4.906 dB @ 3904.2 Hz` | **`+2.094 / +2.113 / +2.117 dB`** |
-| `02 Daily / Twitch / YouTube` | [`02_Daily_Twitch_YouTube.txt`](presets/02_Daily_Twitch_YouTube.txt) | **`-6.5 dB`** | `+4.441 dB @ 3910.9 Hz` | **`+2.059 / +2.081 / +2.086 dB`** |
-| `03 Music Reference` | [`03_Music_Reference.txt`](presets/03_Music_Reference.txt) | **`-7.3 dB`** | `+5.250 dB @ 4006.6 Hz` | **`+2.050 / +2.066 / +2.070 dB`** |
+| `01 CS2 Competitive` | [`01_CS2_Competitive.txt`](presets/01_CS2_Competitive.txt) (8 bands) | **`-7.5 dB`** | `+5.368 / +5.403 / +5.411 dB` | **`+2.132 / +2.097 / +2.089 dB`** |
+| `02 Daily / Twitch / YouTube` | [`02_Daily_Twitch_YouTube.txt`](presets/02_Daily_Twitch_YouTube.txt) (7 bands) | **`-7.1 dB`** | `+5.041 / +5.069 / +5.075 dB` | **`+2.059 / +2.031 / +2.025 dB`** |
+| `03 Music Reference` | [`03_Music_Reference.txt`](presets/03_Music_Reference.txt) (8 bands) | **`-8.0 dB`** | `+5.846 / +5.898 / +5.911 dB` | **`+2.154 / +2.102 / +2.089 dB`** |
 
 - **Why Preamp matters:** positive filter gains can push digital peaks past `0 dBFS` (clipping). Negative Preamp shifts the entire signal down without altering tonal balance. Changing Preamp from `-6.5 dB` to `-5.5 dB` only raises overall level by ~`1 dB` and reduces clipping margin without improving frequency balance.
 - **Acoustic safeguards:** narrow resonance dips (`680 Hz`, `9.3 kHz`) are left unboosted; no EQ is applied above `8 kHz`; `KEMAR DF (KB006x)` is not a flat horizontal line; in Olive/Welti AES 2013–2015 tests, the **Sennheiser HD 518** was used as a neutralized virtual-headphone replicator rather than a target standard.

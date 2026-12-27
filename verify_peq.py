@@ -115,9 +115,9 @@ def main():
     h500 = interp_fr(h_pts, 500.0)
 
     eq_files = [
-        "01_CS2_Competitive.txt",
-        "02_Daily_Twitch_YouTube.txt",
-        "03_Music_Reference.txt",
+        os.path.join("presets", "01_CS2_Competitive.txt"),
+        os.path.join("presets", "02_Daily_Twitch_YouTube.txt"),
+        os.path.join("presets", "03_Music_Reference.txt"),
     ]
 
     for fname in eq_files:
