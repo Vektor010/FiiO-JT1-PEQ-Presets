@@ -35,9 +35,10 @@
 
 | Profile | File | Preamp | MaxBoost (48 kHz) | Clipping Margin (48/96/192 kHz) |
 | :--- | :--- | :--- | :--- | :--- |
-| `01 CS2 Competitive` | [`01_CS2_Competitive.txt`](presets/01_CS2_Competitive.txt) | `-6.5 dB` | `+4.906 dB @ 3904.2 Hz` | `+1.594 / +1.613 / +1.617 dB` |
-| `02 Daily / Twitch / YouTube` | [`02_Daily_Twitch_YouTube.txt`](presets/02_Daily_Twitch_YouTube.txt) | `-6.0 dB` | `+4.441 dB @ 3910.9 Hz` | `+1.559 / +1.581 / +1.586 dB` |
-| `03 Music Reference` | [`03_Music_Reference.txt`](presets/03_Music_Reference.txt) | `-6.5 dB` | `+5.250 dB @ 4006.6 Hz` | `+1.250 / +1.266 / +1.270 dB` |
+| `01 CS2 Competitive` | [`01_CS2_Competitive.txt`](presets/01_CS2_Competitive.txt) | `-7.0 dB` | `+4.906 dB @ 3904.2 Hz` | `+2.094 / +2.113 / +2.117 dB` |
+| `02 Daily / Twitch / YouTube` | [`02_Daily_Twitch_YouTube.txt`](presets/02_Daily_Twitch_YouTube.txt) | `-6.5 dB` | `+4.441 dB @ 3910.9 Hz` | `+2.059 / +2.081 / +2.086 dB` |
+| `03 Music Reference` | [`03_Music_Reference.txt`](presets/03_Music_Reference.txt) | `-7.3 dB` | `+5.250 dB @ 4006.6 Hz` | `+2.050 / +2.066 / +2.070 dB` |
 
+Preamp values are strictly derived from the locked filters using this project's internal 2.0 dB headroom methodology (`Preamp = -MaxBoost - 2.0 dB`); see [`PEQ_METHODOLOGY.md`](PEQ_METHODOLOGY.md) and [`PRESET_CHANGE_POLICY.md`](PRESET_CHANGE_POLICY.md).  
 Verification script: [`verify_peq.py`](verify_peq.py).  
 Note: Topping DX1 II supports onboard PEQ up to **192 kHz** (bypass occurs only above 192 kHz). Real-world listening and hardware verification on your specific unit remain essential.
