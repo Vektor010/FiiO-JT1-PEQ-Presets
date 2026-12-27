@@ -1,81 +1,43 @@
 <div align="center">
 
-<img src="assets/hero_banner.png" width="100%" alt="FiiO JT1 PEQ Presets — Harman 2018, Bass & CS2 Footsteps"/>
+<img src="assets/hero_banner.png" width="100%" alt="FiiO JT1 PEQ Presets — CS2, Daily & Music Reference"/>
 
-# 🎧 FiiO / JadeAudio JT1 — Ultimate PEQ Presets & Audio Guide
+# 🎧 FiiO / JadeAudio JT1 — Verified PEQ Presets & Acoustic Audit
 
-**Measurement-based Parametric EQ (PEQ) presets for FiiO JT1 + beginner-friendly audio guide**  
-*Eliminate mid-bass mud, restore natural vocals for Twitch/Discord, pinpoint CS2 footsteps, and unlock the 50mm drivers on Topping DX1 II or Equalizer APO.*
+**Measurement-backed Parametric EQ profiles for FiiO JT1**  
+*Measurements: `GadgetryTech (KB006x Pinna Clone)` | Math: `RBJ Biquad` (48 / 96 / 192 kHz) | Target DAC/Amp: `Topping DX1 II` & `Equalizer APO`*
 
 <br/>
 
 [![Русский](https://img.shields.io/badge/Язык-Русский-A78BFA?style=for-the-badge&labelColor=080D18)](README.md)
 [![English](https://img.shields.io/badge/Language-English-42DDF5?style=for-the-badge&labelColor=080D18)](README_EN.md)
-[![Release](https://img.shields.io/badge/Version-v2.0.0-43D9A3?style=for-the-badge&labelColor=080D18)](#-3-presets-for-3-save-slots)
-[![Headphones](https://img.shields.io/badge/Headphones-FiiO_JT1-568CFF?style=for-the-badge&labelColor=080D18)](#-stock-fiio-jt1-flaws--fixes)
-[![DAC](https://img.shields.io/badge/DAC-Topping_DX1_II-42DDF5?style=for-the-badge&labelColor=080D18)](#-setup-topping-dx1-ii--equalizer-apo)
-[![License: MIT](https://img.shields.io/badge/License-MIT-568CFF?style=for-the-badge&labelColor=080D18)](#)
+[![Version](https://img.shields.io/badge/Version-v3.0.0-43D9A3?style=for-the-badge&labelColor=080D18)](#-3-final-peq-profiles)
 
 </div>
 
 ---
 
-## 🔍 Stock FiiO JT1 Flaws & Fixes
+## 🎯 Architecture & Target Philosophy
 
-Based on averaged **FiiO x JadeAudio JT1 (AVG)** measurements on [gadgetrytech.squig.link](https://gadgetrytech.squig.link/headsets/?share=Harman_2018_Target,FiiO_JT1) vs. the **Harman 2018 Target**:
+- **`01_CS2_Competitive.txt`** — Dedicated competitive FPS tuning (not a copy of Harman or KEMAR DF): reduces subbass/midbass explosion masking while restoring `220 Hz` and `3.9 kHz` clarity without gunshot harshness.
+- **`02_Daily_Twitch_YouTube.txt`** — `Harman 2018 AE/OE` adapted for long-term fatigue-free speech, streams, and videos.
+- **`03_Music_Reference.txt`** — `Harman 2018 AE/OE` reference for controlled subbass, clean lower mids, natural vocal/instrument timbre, and smooth treble.
 
-| Frequency | Stock Issue | How It Sounds | How We Fixed It |
-| :--- | :--- | :--- | :--- |
-| **`80–130 Hz`** | **+6–7 dB mid-bass hump** | Boomy/boxy sound masking vocals & footsteps | Cut **`-5 to -6.4 dB`** around `120–130 Hz` |
-| **`200–250 Hz`** | **-6 dB lower-mid dip** | Thin, slightly recessed voices | Boosted **`+7.5 to +8.7 dB`** at `220 Hz` |
-| **`670–690 Hz`** | **Narrow -4–5 dB dip** | Reduced vocal body | Filled **`+4 to +4.8 dB`** at `690 Hz` |
-| **`3.5–4.5 kHz`** | **Presence dip** | Softer CS2 footsteps & detail | Boosted **`+6.5 to +8.5 dB`** at `3800 Hz` |
-
----
-
-## 🎬 Preset Comparison Preview (GIF)
-
-<div align="center">
-<img src="assets/eq_presets_preview.gif" width="90%" alt="FiiO JT1 EQ Presets Comparison GIF"/>
-</div>
+### Acoustic Safeguards Applied:
+- **No narrow-notch overcompensation:** the narrow cup resonance dip at `680 Hz` (`-6.16 dB`, half-width `0.31 oct`, `Q ~ 4.60`) and the narrow treble dip at `9300 Hz` (`-13.33 dB`, `0.20 oct`, `Q ~ 7.16`) are left unboosted.
+- **No EQ above `8 kHz`:** high-frequency pinna/cup shifts create up to `+5.62 dB` L/R variance at `10 kHz` on `KB006x`.
+- **No blind L/R channel compensation** from a single rig sample.
+- **Target curve notes:** `KEMAR DF (KB006x)` is **not** a flat horizontal line (it includes pinna/ear-canal gain around `2.5–3 kHz`). In Olive/Welti AES 2013–2015 research, the **Sennheiser HD 518** served as a neutralized virtual-headphone replicator platform for blind A/B tests, not as a sound target itself.
 
 ---
 
-## 🎶 3 Presets for 3 Save Slots
+## 🎛 3 Final PEQ Profiles
 
-All presets are in [`/presets`](./presets/) (<= 10 bands, ready for **Topping DX1 II** / **Topping Tune** and **Equalizer APO**).
+| Profile | File | Preamp | MaxBoost (48 kHz) | Clipping Margin (48/96/192 kHz) |
+| :--- | :--- | :--- | :--- | :--- |
+| `01 CS2 Competitive` | [`01_CS2_Competitive.txt`](presets/01_CS2_Competitive.txt) | `-6.5 dB` | `+4.906 dB @ 3904.2 Hz` | `+1.594 / +1.613 / +1.617 dB` |
+| `02 Daily / Twitch / YouTube` | [`02_Daily_Twitch_YouTube.txt`](presets/02_Daily_Twitch_YouTube.txt) | `-6.0 dB` | `+4.441 dB @ 3910.9 Hz` | `+1.559 / +1.581 / +1.586 dB` |
+| `03 Music Reference` | [`03_Music_Reference.txt`](presets/03_Music_Reference.txt) | `-6.5 dB` | `+5.250 dB @ 4006.6 Hz` | `+1.250 / +1.266 / +1.270 dB` |
 
-1. **[`1_FiiO_JT1_Twitch_Harman.txt`](./presets/1_FiiO_JT1_Twitch_Harman.txt)** — **Twitch / YouTube / All-Rounder** (Harman 2018 Target from `20 Hz` to `6 kHz`).
-   <details><summary>Show Graph</summary><img src="images/1_twitch_harman.png" width="100%" alt="Preset 1 Graph"/></details>
-2. **[`2_FiiO_JT1_Bass_Music.txt`](./presets/2_FiiO_JT1_Bass_Music.txt)** — **Bass / Music** (Clean mids + wide `LSC 85 Hz +4.5 dB` sub-bass shelf without `125 Hz` mud).
-   <details><summary>Show Graph</summary><img src="images/2_bass_music.png" width="100%" alt="Preset 2 Graph"/></details>
-3. **[`3_FiiO_JT1_CS2_Steps.txt`](./presets/3_FiiO_JT1_CS2_Steps.txt)** — **CS2 / FPS Footsteps** (Cuts distracting `< 140 Hz` boom, boosts `3.8 kHz` footstep clarity).
-   <details><summary>Show Graph</summary><img src="images/3_cs2_steps.png" width="100%" alt="Preset 3 Graph"/></details>
-
----
-
-## 🚀 Setup: Topping DX1 II & Equalizer APO
-
-- **Topping DX1 II (WebHID):** Set Windows audio format to **`24-bit, 96000 Hz`** (`192/384 kHz` automatically bypasses Topping's hardware DSP!), open [home.toppingaudio.com](https://home.toppingaudio.com/), enable **PEQ: ON**, and save the 3 files into Profiles 1–3.
-- **Equalizer APO:** Download from [SourceForge](https://sourceforge.net/projects/equalizerapo/), select your DAC in Configurator, reboot, and paste the chosen preset into `C:\Program Files\EqualizerAPO\config\config.txt`.
-
----
-
-## 🏷️ Search Tags (Topics)
-
-`fiio-jt1` · `jadeaudio-jt1` · `peq-presets` · `parametric-eq` · `equalizer-apo` · `topping-dx1-ii` · `topping-webhid` · `topping-tune` · `harman-target` · `squiglink` · `autoeq` · `cs2-sound` · `gaming-audio` · `footsteps-eq` · `audiophile-guide` · `nexcorepc` · `vektor010`
-
----
-
-<div align="center">
-
-[![Telegram](https://img.shields.io/badge/Telegram-%40nexcorepc-080D18?style=for-the-badge&logo=telegram&logoColor=42DDF5)](https://t.me/nexcorepc/)
-[![YouTube](https://img.shields.io/badge/YouTube-%40Skylake159-080D18?style=for-the-badge&logo=youtube&logoColor=FF2E93)](https://www.youtube.com/@Skylake159/videos)
-[![Steam](https://img.shields.io/badge/Steam-159rus-080D18?style=for-the-badge&logo=steam&logoColor=A78BFA)](https://steamcommunity.com/id/159rus/)
-[![GitHub](https://img.shields.io/badge/GitHub-Vektor010-080D18?style=for-the-badge&logo=github&logoColor=42DDF5)](https://github.com/Vektor010)
-
-**⭐ If this repository helped your setup — drop a [Star](https://github.com/Vektor010/FiiO-JT1-PEQ-Presets/stargazers) and join our [Telegram](https://t.me/nexcorepc/) community!**
-
-</div>
-
-<p align="center">Released under the <a href="LICENSE"><b>MIT License</b></a>.</p>
+Verification script: [`verify_peq.py`](verify_peq.py).  
+Note: Topping DX1 II supports onboard PEQ up to **192 kHz** (bypass occurs only above 192 kHz). Real-world listening and hardware verification on your specific unit remain essential.
