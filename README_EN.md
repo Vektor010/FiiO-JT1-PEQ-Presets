@@ -59,3 +59,16 @@ The [`docs/ai-training/`](docs/ai-training/AI_AGENT_GUIDE.md) directory provides
 
 Verification script: [`verify_peq.py`](verify_peq.py) | Chart generator: [`scripts/generate_charts.ps1`](scripts/generate_charts.ps1).  
 **Topping DX1 II note:** onboard PEQ is supported up to **`192 kHz`** (bypass occurs only above `192 kHz`). Real-world listening and hardware verification on `FiiO JT1 + Topping DX1 II`: `[NOT RUN]`.
+
+---
+
+<div align="center">
+
+[![Telegram](https://img.shields.io/badge/Telegram-%40nexcorepc-080D18?style=for-the-badge&logo=telegram&logoColor=42DDF5)](https://t.me/nexcorepc/)
+[![YouTube](https://img.shields.io/badge/YouTube-%40Skylake159-080D18?style=for-the-badge&logo=youtube&logoColor=FF2E93)](https://www.youtube.com/@Skylake159/videos)
+[![Steam](https://img.shields.io/badge/Steam-159rus-080D18?style=for-the-badge&logo=steam&logoColor=A78BFA)](https://steamcommunity.com/id/159rus/)
+[![GitHub](https://img.shields.io/badge/GitHub-Vektor010-080D18?style=for-the-badge&logo=github&logoColor=42DDF5)](https://github.com/Vektor010)
+
+**⭐ If this repository helped your setup — drop a [Star](https://github.com/Vektor010/FiiO-JT1-PEQ-Presets/stargazers) and join our [Telegram](https://t.me/nexcorepc/) community!**
+
+</div>

@@ -203,3 +203,16 @@
 
 - Все кривые и фильтры рассчитаны математически на основе усреднённого замера `GadgetryTech (KB006x Pinna Clone)` и исходных прогонов `L4/L5/L7` и `R1/R2/R3`.
 - **Реальное прослушивание и аппаратный тест на связке FiiO JT1 + Topping DX1 II:** `[NOT RUN]`. Финальную оценку комфорта и громкости рекомендуется проверить на собственных ушах (например, в слепом A/B тесте).
+
+---
+
+<div align="center">
+
+[![Telegram](https://img.shields.io/badge/Telegram-%40nexcorepc-080D18?style=for-the-badge&logo=telegram&logoColor=42DDF5)](https://t.me/nexcorepc/)
+[![YouTube](https://img.shields.io/badge/YouTube-%40Skylake159-080D18?style=for-the-badge&logo=youtube&logoColor=FF2E93)](https://www.youtube.com/@Skylake159/videos)
+[![Steam](https://img.shields.io/badge/Steam-159rus-080D18?style=for-the-badge&logo=steam&logoColor=A78BFA)](https://steamcommunity.com/id/159rus/)
+[![GitHub](https://img.shields.io/badge/GitHub-Vektor010-080D18?style=for-the-badge&logo=github&logoColor=42DDF5)](https://github.com/Vektor010)
+
+**⭐ Если пресеты оказались полезны — поставь [Star](https://github.com/Vektor010/FiiO-JT1-PEQ-Presets/stargazers) и заходи в [Telegram](https://t.me/nexcorepc/)!**
+
+</div>
