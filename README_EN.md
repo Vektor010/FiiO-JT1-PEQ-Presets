@@ -46,7 +46,7 @@ Preamp values for `01–03` are strictly derived from the locked filters using t
 | `01 CS2 Competitive` | [`01_CS2_Competitive.txt`](presets/01_CS2_Competitive.txt) (9 bands) | **`-4.0 dB`** | `+3.066 / +3.072 / +3.074 dB` | **`+0.934 / +0.928 / +0.926 dB`** |
 | `02 Daily / Twitch / YouTube` | [`02_Daily_Twitch_YouTube.txt`](presets/02_Daily_Twitch_YouTube.txt) (8 bands) | **`-4.0 dB`** | `+2.839 / +2.839 / +2.839 dB` | **`+1.161 / +1.161 / +1.161 dB`** |
 | `03 Music Reference` | [`03_Music_Reference.txt`](presets/03_Music_Reference.txt) (9 bands) | **`-4.0 dB`** | `+3.249 / +3.249 / +3.249 dB` | **`+0.751 / +0.751 / +0.751 dB`** |
-| `04 Universal / Warm Light` | [`04_Universal_NoDAC_LowGain.txt`](presets/04_Universal_NoDAC_LowGain.txt) (4 bands) | **`-2.5 dB`** | `<= +2.0 dB` | **`>= +0.5 dB`** ([chart](images/04_Universal_NoDAC_LowGain.png)) |
+| `04 Universal / No-DAC / Low Gain` | [`04_Universal_NoDAC_LowGain.txt`](presets/04_Universal_NoDAC_LowGain.txt) (5 bands) | **`-2.5 dB`** | `+1.994 / +1.910 / +1.883 dB` | **`+0.506 / +0.590 / +0.617 dB`** ([chart](images/04_Universal_NoDAC_LowGain.png)) |
 
 <details>
 <summary>📋 Ready-to-copy Equalizer APO configs (01–04 JT1 + FiiO FT1)</summary>
@@ -92,13 +92,14 @@ Filter 8: ON PK Fc 6150 Hz Gain -2.4 dB Q 3.2
 Filter 9: ON HSC Fc 10000 Hz Gain 1.5 dB Q 0.71
 ```
 
-**04_Universal_NoDAC_LowGain.txt** *(warm 4-band light tuning)*
+**04_Universal_NoDAC_LowGain.txt** *(loud 5-band 24/7 with bass & 10 kHz air)*
 ```text
 Preamp: -2.5 dB
-Filter 1: ON PK Fc 110 Hz Gain -1.5 dB Q 1.0
-Filter 2: ON PK Fc 215 Hz Gain 2.5 dB Q 1.6
-Filter 3: ON PK Fc 3800 Hz Gain 1.8 dB Q 1.8
-Filter 4: ON PK Fc 6150 Hz Gain -2.5 dB Q 3.0
+Filter 1: ON LSC Fc 50 Hz Gain 2.0 dB Q 0.71
+Filter 2: ON PK Fc 110 Hz Gain -2.2 dB Q 1.0
+Filter 3: ON PK Fc 215 Hz Gain 2.0 dB Q 1.6
+Filter 4: ON PK Fc 6150 Hz Gain -2.0 dB Q 3.0
+Filter 5: ON HSC Fc 10000 Hz Gain 2.0 dB Q 0.71
 ```
 
 **FiiO_FT1_Music_Reference.txt** *(bonus)*

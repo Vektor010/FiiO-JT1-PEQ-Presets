@@ -290,12 +290,13 @@ $profiles = @(
     @{
         File="04_Universal_NoDAC_LowGain.txt"; Img="04_Universal_NoDAC_LowGain.png"
         Title="FiiO JT1 — 04 Universal / No-DAC / Low Gain (24/7)"
-        SubExtra="4 полосы PEQ, Preamp: -2.5 dB | Лёгкий тёплый тюнинг с сохранением жирного баса и близкого вокала"
-        Summary="Вывод: слегка почищен гул (110 Hz -1.5 dB), добавлено тепло голосу (215 Hz +2.5 dB), лёгкая ясность (3.8 kHz +1.8 dB) и убрано шипение (6.15 kHz -2.5 dB).`nМаксимально близкий и живой звук без потери громкости (Preamp -2.5 dB) — отлично для рэпа, фильмов и встройки ПК."
+        SubExtra="5 полос PEQ, Preamp: -2.5 dB | Громкий профиль 24/7: глубокий бас + воздух 10 kHz без шипения"
+        Summary="Вывод: добавлен глубокий бас (50 Hz +2.0 dB), чуть убран гул (110 Hz -2.2 dB), тепло голоса (215 Hz +2.0 dB), убрано шипение (6.15 kHz -2.0 dB) и открыт воздух (10 kHz +2.0 dB).`nЖивой объёмный звук без потери громкости (Preamp -2.5 dB) — оптимально без отдельного ЦАПа."
         Points=@(
-            @{ F=110.0;  BF=175.0;  BD=74.0; Role="Мидбас: лёгкая очистка без потери баса"; C=$cAmber },
-            @{ F=215.0;  BF=370.0;  BD=44.5; Role="Нижняя середина: тепло и близость голоса"; C=$cCyan },
-            @{ F=3800.0; BF=4400.0; BD=73.8; Role="Верхняя середина: лёгкая ясность без шипения"; C=$cCyan }
+            @{ F=40.0;    BF=37.0;   BD=55.5; Role="Суббас: глубокий сочный низ"; C=$cCyan },
+            @{ F=110.0;   BF=175.0;  BD=74.0; Role="Мидбас: лёгкая очистка гула без потери удара"; C=$cAmber },
+            @{ F=215.0;   BF=370.0;  BD=44.5; Role="Нижняя середина: тепло и близость голоса"; C=$cCyan },
+            @{ F=10000.0; BF=6200.0; BD=73.8; Role="Воздух 10 kHz: объём сцены и задние планы"; C=$cCyan }
         )
     }
 )
@@ -376,7 +377,7 @@ $compLeg = @(
     @{ L="01 CS2 Competitive (Preamp -4.0 dB, 9 полос)"; C=$cAmber; D=$false },
     @{ L="02 Daily / Twitch / YT (Preamp -4.0 dB, 8 полос)"; C=$cPurple; D=$false },
     @{ L="03 Music Reference (Preamp -4.0 dB, 9 полос)"; C=$cCyan; D=$false },
-    @{ L="04 Universal / Warm Light (Preamp -2.5 dB, 4 полосы)"; C=$cRed; D=$false }
+    @{ L="04 Universal / No-DAC (Preamp -2.5 dB, 5 полос)"; C=$cRed; D=$false }
 )
 for ($k = 0; $k -lt 6; $k++) {
     $pen = New-Object System.Drawing.Pen $compLeg[$k].C, 3.5
