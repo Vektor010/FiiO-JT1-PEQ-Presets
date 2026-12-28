@@ -28,6 +28,7 @@ If you are new to frequency response (FR) graphs and Parametric EQ (PEQ), start 
    - **CS2 / Competitive FPS:** [`presets/01_CS2_Competitive.txt`](presets/01_CS2_Competitive.txt) — reduces explosion masking (`95–110 Hz`) and restores footstep/reload clarity (`220 Hz`, `3.9 kHz`).
    - **Daily / Twitch / YouTube:** [`presets/02_Daily_Twitch_YouTube.txt`](presets/02_Daily_Twitch_YouTube.txt) — `Harman 2018` adapted for natural, fatigue-free voices.
    - **Music Reference:** [`presets/03_Music_Reference.txt`](presets/03_Music_Reference.txt) — `Harman 2018 AE/OE` target for balanced timbre, controlled sub-bass, and smooth treble.
+   - **Universal / No-DAC / Low Gain (24/7):** [`presets/04_Universal_NoDAC_LowGain.txt`](presets/04_Universal_NoDAC_LowGain.txt) — **louder all-in-one profile (`Preamp: -4.5 dB`, `+3.5 dB` louder than Music Reference)** designed for users without a dedicated powerful DAC/amp (motherboard audio, laptop, Equalizer APO, or Low Gain mode), keeping warm punchy bass, clean vocals, and fatigue-free treble.
 3. **Interactive Demo & Visual Lessons:** see [Preset Chart Cheat Sheet](images/edu/00_How_To_Read_Preset_Chart.png), [`images/edu/`](images/edu/01_How_To_Read_FR_and_Bands.png), and [`docs/index.html`](docs/index.html) (educational RBJ Biquad demo, not a new JT1 measurement).
 
 <img src="images/edu/00_How_To_Read_Preset_Chart.png" width="100%" alt="Beginner cheat sheet: how to read preset charts"/>
@@ -38,13 +39,14 @@ If you are new to frequency response (FR) graphs and Parametric EQ (PEQ), start 
 
 <img src="images/04_Profiles_Comparison.png" width="100%" alt="Comparison of all three FiiO JT1 PEQ profiles"/>
 
-Preamp values are strictly derived from the locked filters using this project's internal `2.0 dB` headroom methodology (`Preamp = -MaxBoost - 2.0 dB`). See [`PEQ_METHODOLOGY.md`](PEQ_METHODOLOGY.md) and [`PRESET_CHANGE_POLICY.md`](PRESET_CHANGE_POLICY.md).
+Preamp values for `01–03` are strictly derived from the locked filters using this project's internal `2.0 dB` headroom methodology (`Preamp = -MaxBoost - 2.0 dB`). Profile `04` uses a lighter `+0.59 dB` clipping margin to maximize volume on onboard audio / Low Gain. See [`PEQ_METHODOLOGY.md`](PEQ_METHODOLOGY.md) and [`PRESET_CHANGE_POLICY.md`](PRESET_CHANGE_POLICY.md).
 
-| Profile | File | Preamp (derived) | MaxBoost (48 kHz) | Clipping Margin (48 / 96 / 192 kHz) |
+| Profile | File | Preamp | MaxBoost (48 kHz) | Clipping Margin |
 | :--- | :--- | :--- | :--- | :--- |
 | `01 CS2 Competitive` | [`01_CS2_Competitive.txt`](presets/01_CS2_Competitive.txt) (8 bands) | **`-7.5 dB`** | `+5.368 / +5.403 / +5.411 dB` | **`+2.132 / +2.097 / +2.089 dB`** |
 | `02 Daily / Twitch / YouTube` | [`02_Daily_Twitch_YouTube.txt`](presets/02_Daily_Twitch_YouTube.txt) (7 bands) | **`-7.1 dB`** | `+5.041 / +5.069 / +5.075 dB` | **`+2.059 / +2.031 / +2.025 dB`** |
 | `03 Music Reference` | [`03_Music_Reference.txt`](presets/03_Music_Reference.txt) (8 bands) | **`-8.0 dB`** | `+5.846 / +5.898 / +5.911 dB` | **`+2.154 / +2.102 / +2.089 dB`** |
+| `04 Universal / No-DAC / Low Gain` | [`04_Universal_NoDAC_LowGain.txt`](presets/04_Universal_NoDAC_LowGain.txt) (8 bands) | **`-4.5 dB`** | `+3.91 dB @ 3991 Hz` | **`+0.59 dB`** ([chart](images/04_Universal_NoDAC_LowGain.png)) |
 
 - **Why Preamp matters:** positive filter gains can push digital peaks past `0 dBFS` (clipping). Negative Preamp shifts the entire signal down without altering tonal balance. Changing Preamp from `-6.5 dB` to `-5.5 dB` only raises overall level by ~`1 dB` and reduces clipping margin without improving frequency balance.
 - **Acoustic safeguards:** narrow resonance dips (`680 Hz`, `9.3 kHz`) are left unboosted; no EQ is applied above `8 kHz`; `KEMAR DF (KB006x)` is not a flat horizontal line; in Olive/Welti AES 2013–2015 tests, the **Sennheiser HD 518** was used as a neutralized virtual-headphone replicator rather than a target standard.
