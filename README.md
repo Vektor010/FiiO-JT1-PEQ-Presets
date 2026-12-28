@@ -121,9 +121,6 @@ Filter 8: ON PK Fc 6150 Hz Gain -1.8 dB Q 3.5
 
 </details>
 
-<details>
-<summary>📊 Таблица фильтров и объяснение каждой полосы</summary>
-
 | Фильтр | Тип | Частота | Усиление | Q | Понятное назначение |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | 1 | `LSC` | `90 Hz` | `-4.5 dB` | `0.71` | Снижает давление взрывов и гранат в суббасе |
@@ -135,9 +132,12 @@ Filter 8: ON PK Fc 6150 Hz Gain -1.8 dB Q 3.5
 | 7 | `PK` | `4950 Hz` | `+2.6 dB` | `2.4` | Открывает область `4.5–5.5 kHz` без перегруза одной полосы |
 | 8 | `PK` | `6150 Hz` | `-1.8 dB` | `3.5` | Контролирует локальный пик ВЧ, снижая звон гильз |
 
-</details>
+<details>
+<summary>📈 Показать график АЧХ — 01 CS2 Competitive</summary>
 
 <img src="images/01_CS2_Competitive.png" width="100%" alt="01 CS2 Competitive"/>
+
+</details>
 
 ---
 
@@ -163,9 +163,6 @@ Filter 7: ON PK Fc 6150 Hz Gain -2.0 dB Q 3.5
 
 </details>
 
-<details>
-<summary>📊 Таблица фильтров и объяснение каждой полосы</summary>
-
 | Фильтр | Тип | Частота | Усиление | Q | Понятное назначение |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | 1 | `PK` | `108 Hz` | `-6.0 dB` | `1.05` | Убирает бубнёж и «бочку» на мужских голосах |
@@ -176,9 +173,12 @@ Filter 7: ON PK Fc 6150 Hz Gain -2.0 dB Q 3.5
 | 6 | `PK` | `4950 Hz` | `+2.4 dB` | `2.4` | Выравнивает естественность согласных и микрофонов |
 | 7 | `PK` | `6150 Hz` | `-2.0 dB` | `3.5` | Смягчает шипящие согласные (`с/ш`) на стримах |
 
-</details>
+<details>
+<summary>📈 Показать график АЧХ — 02 Daily / Twitch / YouTube</summary>
 
 <img src="images/02_Daily_Twitch_YouTube.png" width="100%" alt="02 Daily Twitch YouTube"/>
+
+</details>
 
 ---
 
@@ -205,9 +205,6 @@ Filter 8: ON PK Fc 6150 Hz Gain -1.8 dB Q 3.5
 
 </details>
 
-<details>
-<summary>📊 Таблица фильтров и объяснение каждой полосы</summary>
-
 | Фильтр | Тип | Частота | Усиление | Q | Понятное назначение |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | 1 | `PK` | `40 Hz` | `-1.2 dB` | `1.4` | Выравнивает лёгкий избыток `40 Hz`, делая суббас собранным |
@@ -219,9 +216,12 @@ Filter 8: ON PK Fc 6150 Hz Gain -1.8 dB Q 3.5
 | 7 | `PK` | `4950 Hz` | `+3.2 dB` | `2.4` | Закрывает провал `4.5–5.2 kHz` без перегруза одной полосы |
 | 8 | `PK` | `6150 Hz` | `-1.8 dB` | `3.5` | Контролирует локальный пик ВЧ, сохраняя комфортные тарелки |
 
-</details>
+<details>
+<summary>📈 Показать график АЧХ — 03 Music Reference</summary>
 
 <img src="images/03_Music_Reference.png" width="100%" alt="03 Music Reference"/>
+
+</details>
 
 ---
 
@@ -248,9 +248,6 @@ Filter 8: ON PK Fc 6150 Hz Gain -1.6 dB Q 3.5
 
 </details>
 
-<details>
-<summary>📊 Таблица фильтров и объяснение каждой полосы</summary>
-
 | Фильтр | Тип | Частота | Усиление | Q | Понятное назначение |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | 1 | `LSC` | `70 Hz` | `+2.2 dB` | `0.71` | Добавляет тёплого и плотного суббаса без перегруза |
@@ -262,9 +259,12 @@ Filter 8: ON PK Fc 6150 Hz Gain -1.6 dB Q 3.5
 | 7 | `PK` | `4950 Hz` | `+2.0 dB` | `2.4` | Открывает область присутствия без резкости |
 | 8 | `PK` | `6150 Hz` | `-1.6 dB` | `3.5` | Сглаживает локальный пик ВЧ, чтобы уши не уставали 24/7 |
 
-</details>
+<details>
+<summary>📈 Показать график АЧХ — 04 Universal / No-DAC / Low Gain</summary>
 
 <img src="images/04_Universal_NoDAC_LowGain.png" width="100%" alt="04 Universal No-DAC Low Gain"/>
+
+</details>
 
 ---
 
@@ -290,9 +290,6 @@ Filter 7: ON PK Fc 7800 Hz Gain -2.4 dB Q 2.8
 
 </details>
 
-<details>
-<summary>📊 Таблица фильтров FiiO FT1 и объяснение каждой полосы</summary>
-
 | № | Тип | Частота | Gain | Q | Назначение |
 | :-: | :-: | :-: | :-: | :-: | :--- |
 | 1 | `LSC` | `175 Hz` | `-3.8 dB` | `0.71` | Плавно убирает избыточный бас и теплоту (`30–215 Hz`) |
@@ -303,9 +300,12 @@ Filter 7: ON PK Fc 7800 Hz Gain -2.4 dB Q 2.8
 | 6 | `PK` | `6150 Hz` | `+4.4 dB` | `2.8` | Вытягивает локальный провал в зоне присутствия |
 | 7 | `PK` | `7800 Hz` | `-2.4 dB` | `2.8` | Контролирует яркость на `7.8–8 kHz` |
 
-</details>
+<details>
+<summary>📈 Показать график АЧХ — FiiO FT1 Music Reference</summary>
 
 <img src="images/FiiO_FT1_Music_Reference.png" width="100%" alt="FiiO FT1 Music Reference Bonus Profile"/>
+
+</details>
 
 ---
 
