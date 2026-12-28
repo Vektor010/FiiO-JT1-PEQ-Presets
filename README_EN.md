@@ -41,65 +41,56 @@ If you are new to frequency response (FR) graphs and Parametric EQ (PEQ), start 
 
 Preamp values for `01–03` are strictly derived from the locked filters using this project's internal `2.0 dB` headroom methodology (`Preamp = -MaxBoost - 2.0 dB`). Profile `04` uses a lighter `+0.59 dB` clipping margin to maximize volume on onboard audio / Low Gain. See [`PEQ_METHODOLOGY.md`](PEQ_METHODOLOGY.md) and [`PRESET_CHANGE_POLICY.md`](PRESET_CHANGE_POLICY.md).
 
-| Profile | File | Preamp | MaxBoost (48 kHz) | Clipping Margin |
+| Profile | File | Preamp | MaxBoost (48 / 96 / 192 kHz) | Clipping Margin |
 | :--- | :--- | :--- | :--- | :--- |
-| `01 CS2 Competitive` | [`01_CS2_Competitive.txt`](presets/01_CS2_Competitive.txt) (8 bands) | **`-7.5 dB`** | `+5.368 / +5.403 / +5.411 dB` | **`+2.132 / +2.097 / +2.089 dB`** |
-| `02 Daily / Twitch / YouTube` | [`02_Daily_Twitch_YouTube.txt`](presets/02_Daily_Twitch_YouTube.txt) (7 bands) | **`-7.1 dB`** | `+5.041 / +5.069 / +5.075 dB` | **`+2.059 / +2.031 / +2.025 dB`** |
-| `03 Music Reference` | [`03_Music_Reference.txt`](presets/03_Music_Reference.txt) (8 bands) | **`-8.0 dB`** | `+5.846 / +5.898 / +5.911 dB` | **`+2.154 / +2.102 / +2.089 dB`** |
-| `04 Universal / No-DAC / Low Gain` | [`04_Universal_NoDAC_LowGain.txt`](presets/04_Universal_NoDAC_LowGain.txt) (8 bands) | **`-4.5 dB`** | `+3.91 dB @ 3991 Hz` | **`+0.59 dB`** ([chart](images/04_Universal_NoDAC_LowGain.png)) |
+| `01 CS2 Competitive` | [`01_CS2_Competitive.txt`](presets/01_CS2_Competitive.txt) (6 bands) | **`-2.5 dB`** | `+1.561 / +1.532 / +1.524 dB` | **`+0.939 / +0.968 / +0.976 dB`** |
+| `02 Daily / Twitch / YouTube` | [`02_Daily_Twitch_YouTube.txt`](presets/02_Daily_Twitch_YouTube.txt) (5 bands) | **`-2.6 dB`** | `+1.536 / +1.504 / +1.496 dB` | **`+1.064 / +1.096 / +1.104 dB`** |
+| `03 Music Reference` | [`03_Music_Reference.txt`](presets/03_Music_Reference.txt) (7 bands) | **`-2.8 dB`** | `+1.815 / +1.787 / +1.780 dB` | **`+0.985 / +1.013 / +1.020 dB`** |
+| `04 Universal / Warm Light` | [`04_Universal_NoDAC_LowGain.txt`](presets/04_Universal_NoDAC_LowGain.txt) (4 bands) | **`-2.5 dB`** | `<= +2.0 dB` | **`>= +0.5 dB`** ([chart](images/04_Universal_NoDAC_LowGain.png)) |
 
 <details>
 <summary>📋 Ready-to-copy Equalizer APO configs (01–04 JT1 + FiiO FT1)</summary>
 
 **01_CS2_Competitive.txt**
 ```text
-Preamp: -7.5 dB
-Filter 1: ON LSC Fc 90 Hz Gain -4.5 dB Q 0.71
-Filter 2: ON PK Fc 110 Hz Gain -4.2 dB Q 1.15
-Filter 3: ON PK Fc 215 Hz Gain 5.0 dB Q 1.8
-Filter 4: ON PK Fc 340 Hz Gain 2.4 dB Q 1.7
-Filter 5: ON PK Fc 2400 Hz Gain -1.8 dB Q 2.2
-Filter 6: ON PK Fc 3800 Hz Gain 4.8 dB Q 2.1
-Filter 7: ON PK Fc 4950 Hz Gain 2.6 dB Q 2.4
-Filter 8: ON PK Fc 6150 Hz Gain -1.8 dB Q 3.5
+Preamp: -2.5 dB
+Filter 1: ON LSC Fc 85 Hz Gain -3.5 dB Q 0.71
+Filter 2: ON PK Fc 110 Hz Gain -3.5 dB Q 1.1
+Filter 3: ON PK Fc 215 Hz Gain 2.0 dB Q 1.7
+Filter 4: ON PK Fc 2400 Hz Gain -1.5 dB Q 2.2
+Filter 5: ON PK Fc 3800 Hz Gain 2.0 dB Q 2.0
+Filter 6: ON PK Fc 6150 Hz Gain -2.2 dB Q 3.2
 ```
 
 **02_Daily_Twitch_YouTube.txt**
 ```text
-Preamp: -7.1 dB
-Filter 1: ON PK Fc 108 Hz Gain -6.0 dB Q 1.05
-Filter 2: ON PK Fc 215 Hz Gain 5.5 dB Q 1.8
-Filter 3: ON PK Fc 340 Hz Gain 2.5 dB Q 1.7
-Filter 4: ON PK Fc 2400 Hz Gain -2.0 dB Q 2.2
-Filter 5: ON PK Fc 3800 Hz Gain 4.6 dB Q 2.1
-Filter 6: ON PK Fc 4950 Hz Gain 2.4 dB Q 2.4
-Filter 7: ON PK Fc 6150 Hz Gain -2.0 dB Q 3.5
+Preamp: -2.6 dB
+Filter 1: ON PK Fc 108 Hz Gain -3.5 dB Q 1.05
+Filter 2: ON PK Fc 215 Hz Gain 2.2 dB Q 1.7
+Filter 3: ON PK Fc 2400 Hz Gain -1.5 dB Q 2.2
+Filter 4: ON PK Fc 3800 Hz Gain 2.0 dB Q 2.0
+Filter 5: ON PK Fc 6150 Hz Gain -2.5 dB Q 3.2
 ```
 
 **03_Music_Reference.txt**
 ```text
-Preamp: -8.0 dB
-Filter 1: ON PK Fc 40 Hz Gain -1.2 dB Q 1.4
-Filter 2: ON PK Fc 108 Hz Gain -6.4 dB Q 1.05
-Filter 3: ON PK Fc 215 Hz Gain 6.0 dB Q 1.8
-Filter 4: ON PK Fc 340 Hz Gain 2.8 dB Q 1.7
-Filter 5: ON PK Fc 2400 Hz Gain -1.6 dB Q 2.2
-Filter 6: ON PK Fc 3800 Hz Gain 5.0 dB Q 2.1
-Filter 7: ON PK Fc 4950 Hz Gain 3.2 dB Q 2.4
-Filter 8: ON PK Fc 6150 Hz Gain -1.8 dB Q 3.5
+Preamp: -2.8 dB
+Filter 1: ON LSC Fc 45 Hz Gain 1.5 dB Q 0.71
+Filter 2: ON PK Fc 108 Hz Gain -4.2 dB Q 1.05
+Filter 3: ON PK Fc 215 Hz Gain 2.4 dB Q 1.7
+Filter 4: ON PK Fc 340 Hz Gain 1.0 dB Q 1.7
+Filter 5: ON PK Fc 2400 Hz Gain -1.2 dB Q 2.2
+Filter 6: ON PK Fc 3800 Hz Gain 2.2 dB Q 2.0
+Filter 7: ON PK Fc 6150 Hz Gain -2.2 dB Q 3.2
 ```
 
-**04_Universal_NoDAC_LowGain.txt** *(best 24/7 without a dedicated DAC)*
+**04_Universal_NoDAC_LowGain.txt** *(warm 4-band light tuning)*
 ```text
-Preamp: -4.5 dB
-Filter 1: ON LSC Fc 45 Hz Gain 3.8 dB Q 0.71
-Filter 2: ON PK Fc 108 Hz Gain -6.4 dB Q 1.05
-Filter 3: ON PK Fc 215 Hz Gain 3.8 dB Q 1.8
-Filter 4: ON PK Fc 340 Hz Gain 1.6 dB Q 1.7
-Filter 5: ON PK Fc 2400 Hz Gain -1.4 dB Q 2.2
-Filter 6: ON PK Fc 3800 Hz Gain 3.5 dB Q 2.1
-Filter 7: ON PK Fc 4950 Hz Gain 2.0 dB Q 2.4
-Filter 8: ON PK Fc 6150 Hz Gain -1.6 dB Q 3.5
+Preamp: -2.5 dB
+Filter 1: ON PK Fc 110 Hz Gain -1.5 dB Q 1.0
+Filter 2: ON PK Fc 215 Hz Gain 2.5 dB Q 1.6
+Filter 3: ON PK Fc 3800 Hz Gain 1.8 dB Q 1.8
+Filter 4: ON PK Fc 6150 Hz Gain -2.5 dB Q 3.0
 ```
 
 **FiiO_FT1_Music_Reference.txt** *(bonus)*
