@@ -360,24 +360,26 @@ $padL = 95; $padT = 115; $plotW = 1655; $plotH = 925
 Draw-FRGrid $g $padL $padT $plotW $plotH 35 78 5 $true
 Draw-Series $g $freqs $hNorm $cGreen 2.4 $true $padL $padT $plotW $plotH 35 78 $false
 Draw-Series $g $freqs $stockNorm $cStock 2.2 $false $padL $padT $plotW $plotH 35 78 $false
-Draw-Series $g $freqs $postCurves["01_CS2_Competitive.txt"] $cAmber 3.2 $false $padL $padT $plotW $plotH 35 78 $false
-Draw-Series $g $freqs $postCurves["02_Daily_Twitch_YouTube.txt"] $cPurple 3.2 $false $padL $padT $plotW $plotH 35 78 $false
-Draw-Series $g $freqs $postCurves["03_Music_Reference.txt"] $cCyan 3.6 $false $padL $padT $plotW $plotH 35 78 $true
+Draw-Series $g $freqs $postCurves["01_CS2_Competitive.txt"] $cAmber 3.0 $false $padL $padT $plotW $plotH 35 78 $false
+Draw-Series $g $freqs $postCurves["02_Daily_Twitch_YouTube.txt"] $cPurple 3.0 $false $padL $padT $plotW $plotH 35 78 $false
+Draw-Series $g $freqs $postCurves["04_Universal_NoDAC_LowGain.txt"] $cRed 3.0 $false $padL $padT $plotW $plotH 35 78 $false
+Draw-Series $g $freqs $postCurves["03_Music_Reference.txt"] $cCyan 3.4 $false $padL $padT $plotW $plotH 35 78 $true
 
-$g.DrawString("Сравнение трёх пресетов FiiO JT1 с эталоном Harman 2018", (New-Object System.Drawing.Font("Segoe UI Variable Display", 20, [System.Drawing.FontStyle]::Bold)), (New-Object System.Drawing.SolidBrush $cWhite), $padL, 20)
+$g.DrawString("Сравнение четырёх пресетов FiiO JT1 с эталоном Harman 2018", (New-Object System.Drawing.Font("Segoe UI Variable Display", 20, [System.Drawing.FontStyle]::Bold)), (New-Object System.Drawing.SolidBrush $cWhite), $padL, 20)
 $g.DrawString("Нормализовано 60.0 dB @ 500 Hz (замер GadgetryTech KB006x) | Каждый пресет решает свою задачу", (New-Object System.Drawing.Font("Segoe UI Variable Text", 12)), (New-Object System.Drawing.SolidBrush $cMuted), $padL, 62)
 
-$lx = $padL + 20; $ly = $padT + $plotH - 168
-$g.FillRectangle((New-Object System.Drawing.SolidBrush ([System.Drawing.Color]::FromArgb(224, 16, 18, 24))), $lx, $ly, 455, 148)
-$g.DrawRectangle((New-Object System.Drawing.Pen $cBorder, 1), $lx, $ly, 455, 148)
+$lx = $padL + 20; $ly = $padT + $plotH - 195
+$g.FillRectangle((New-Object System.Drawing.SolidBrush ([System.Drawing.Color]::FromArgb(224, 16, 18, 24))), $lx, $ly, 495, 175)
+$g.DrawRectangle((New-Object System.Drawing.Pen $cBorder, 1), $lx, $ly, 495, 175)
 $compLeg = @(
     @{ L="Harman 2018 AE/OE Target"; C=$cGreen; D=$true },
     @{ L="Stock FiiO JT1 (до PEQ)"; C=$cStock; D=$false },
     @{ L="01 CS2 Competitive (Preamp -7.5 dB, 8 полос)"; C=$cAmber; D=$false },
     @{ L="02 Daily / Twitch / YT (Preamp -7.1 dB, 7 полос)"; C=$cPurple; D=$false },
-    @{ L="03 Music Reference (Preamp -8.0 dB, 8 полос)"; C=$cCyan; D=$false }
+    @{ L="03 Music Reference (Preamp -8.0 dB, 8 полос)"; C=$cCyan; D=$false },
+    @{ L="04 Universal / No-DAC / Low Gain (Preamp -4.5 dB, 8 полос)"; C=$cRed; D=$false }
 )
-for ($k = 0; $k -lt 5; $k++) {
+for ($k = 0; $k -lt 6; $k++) {
     $pen = New-Object System.Drawing.Pen $compLeg[$k].C, 3.5
     if ($compLeg[$k].D) { $pen.DashStyle = [System.Drawing.Drawing2D.DashStyle]::Dash }
     $cy = $ly + 20 + ($k * 27)
@@ -386,7 +388,7 @@ for ($k = 0; $k -lt 5; $k++) {
 }
 $g.FillRectangle((New-Object System.Drawing.SolidBrush ([System.Drawing.Color]::FromArgb(26, 30, 40))), $padL, 1094, $plotW, 78)
 $g.DrawRectangle((New-Object System.Drawing.Pen $cBorder, 1), $padL, 1094, $plotW, 78)
-$g.DrawString("Выбор пресета: шутеры (CS2) -> 01 | стримы, видео и голос -> 02 | музыка (Harman 2018) -> 03.", (New-Object System.Drawing.Font("Segoe UI Variable Text", 11.5)), (New-Object System.Drawing.SolidBrush $cWhite), ($padL + 18), 1120)
+$g.DrawString("Выбор: шутеры (CS2) -> 01 | стримы и голос -> 02 | музыка (с ЦАПом) -> 03 | громкий 24/7 без ЦАПа -> 04.", (New-Object System.Drawing.Font("Segoe UI Variable Text", 11.5)), (New-Object System.Drawing.SolidBrush $cWhite), ($padL + 18), 1120)
 $cv.Bmp.Save((Join-Path $imgDir "04_Profiles_Comparison.png"), [System.Drawing.Imaging.ImageFormat]::Png)
 $g.Dispose(); $cv.Bmp.Dispose()
 Write-Host "Saved 04_Profiles_Comparison.png"
