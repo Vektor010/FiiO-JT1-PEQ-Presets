@@ -48,6 +48,74 @@ Preamp values for `01–03` are strictly derived from the locked filters using t
 | `03 Music Reference` | [`03_Music_Reference.txt`](presets/03_Music_Reference.txt) (8 bands) | **`-8.0 dB`** | `+5.846 / +5.898 / +5.911 dB` | **`+2.154 / +2.102 / +2.089 dB`** |
 | `04 Universal / No-DAC / Low Gain` | [`04_Universal_NoDAC_LowGain.txt`](presets/04_Universal_NoDAC_LowGain.txt) (8 bands) | **`-4.5 dB`** | `+3.91 dB @ 3991 Hz` | **`+0.59 dB`** ([chart](images/04_Universal_NoDAC_LowGain.png)) |
 
+<details>
+<summary>📋 Ready-to-copy Equalizer APO configs (01–04 JT1 + FiiO FT1)</summary>
+
+**01_CS2_Competitive.txt**
+```text
+Preamp: -7.5 dB
+Filter 1: ON LSC Fc 90 Hz Gain -4.5 dB Q 0.71
+Filter 2: ON PK Fc 110 Hz Gain -4.2 dB Q 1.15
+Filter 3: ON PK Fc 215 Hz Gain 5.0 dB Q 1.8
+Filter 4: ON PK Fc 340 Hz Gain 2.4 dB Q 1.7
+Filter 5: ON PK Fc 2400 Hz Gain -1.8 dB Q 2.2
+Filter 6: ON PK Fc 3800 Hz Gain 4.8 dB Q 2.1
+Filter 7: ON PK Fc 4950 Hz Gain 2.6 dB Q 2.4
+Filter 8: ON PK Fc 6150 Hz Gain -1.8 dB Q 3.5
+```
+
+**02_Daily_Twitch_YouTube.txt**
+```text
+Preamp: -7.1 dB
+Filter 1: ON PK Fc 108 Hz Gain -6.0 dB Q 1.05
+Filter 2: ON PK Fc 215 Hz Gain 5.5 dB Q 1.8
+Filter 3: ON PK Fc 340 Hz Gain 2.5 dB Q 1.7
+Filter 4: ON PK Fc 2400 Hz Gain -2.0 dB Q 2.2
+Filter 5: ON PK Fc 3800 Hz Gain 4.6 dB Q 2.1
+Filter 6: ON PK Fc 4950 Hz Gain 2.4 dB Q 2.4
+Filter 7: ON PK Fc 6150 Hz Gain -2.0 dB Q 3.5
+```
+
+**03_Music_Reference.txt**
+```text
+Preamp: -8.0 dB
+Filter 1: ON PK Fc 40 Hz Gain -1.2 dB Q 1.4
+Filter 2: ON PK Fc 108 Hz Gain -6.4 dB Q 1.05
+Filter 3: ON PK Fc 215 Hz Gain 6.0 dB Q 1.8
+Filter 4: ON PK Fc 340 Hz Gain 2.8 dB Q 1.7
+Filter 5: ON PK Fc 2400 Hz Gain -1.6 dB Q 2.2
+Filter 6: ON PK Fc 3800 Hz Gain 5.0 dB Q 2.1
+Filter 7: ON PK Fc 4950 Hz Gain 3.2 dB Q 2.4
+Filter 8: ON PK Fc 6150 Hz Gain -1.8 dB Q 3.5
+```
+
+**04_Universal_NoDAC_LowGain.txt** *(best 24/7 without a dedicated DAC)*
+```text
+Preamp: -4.5 dB
+Filter 1: ON LSC Fc 70 Hz Gain 2.2 dB Q 0.71
+Filter 2: ON PK Fc 112 Hz Gain -2.8 dB Q 1.15
+Filter 3: ON PK Fc 215 Hz Gain 3.8 dB Q 1.8
+Filter 4: ON PK Fc 340 Hz Gain 1.6 dB Q 1.7
+Filter 5: ON PK Fc 2400 Hz Gain -1.4 dB Q 2.2
+Filter 6: ON PK Fc 3800 Hz Gain 3.5 dB Q 2.1
+Filter 7: ON PK Fc 4950 Hz Gain 2.0 dB Q 2.4
+Filter 8: ON PK Fc 6150 Hz Gain -1.6 dB Q 3.5
+```
+
+**FiiO_FT1_Music_Reference.txt** *(bonus)*
+```text
+Preamp: -6.2 dB
+Filter 1: ON LSC Fc 175 Hz Gain -3.8 dB Q 0.71
+Filter 2: ON PK Fc 1150 Hz Gain -1.2 dB Q 1.6
+Filter 3: ON PK Fc 1850 Hz Gain -3.2 dB Q 1.8
+Filter 4: ON PK Fc 3800 Hz Gain 4.6 dB Q 2.3
+Filter 5: ON PK Fc 5150 Hz Gain -3.4 dB Q 4.0
+Filter 6: ON PK Fc 6150 Hz Gain 4.4 dB Q 2.8
+Filter 7: ON PK Fc 7800 Hz Gain -2.4 dB Q 2.8
+```
+
+</details>
+
 - **Why Preamp matters:** positive filter gains can push digital peaks past `0 dBFS` (clipping). Negative Preamp shifts the entire signal down without altering tonal balance. Changing Preamp from `-6.5 dB` to `-5.5 dB` only raises overall level by ~`1 dB` and reduces clipping margin without improving frequency balance.
 - **Acoustic safeguards:** narrow resonance dips (`680 Hz`, `9.3 kHz`) are left unboosted; no EQ is applied above `8 kHz`; `KEMAR DF (KB006x)` is not a flat horizontal line; in Olive/Welti AES 2013–2015 tests, the **Sennheiser HD 518** was used as a neutralized virtual-headphone replicator rather than a target standard.
 - **Bonus FiiO FT1 Profile:** [`presets/ft1/FiiO_FT1_Music_Reference.txt`](presets/ft1/FiiO_FT1_Music_Reference.txt) (7 bands, `Preamp -6.2 dB`, `RMSE 1.50 dB` on `KB006x`) + [chart](images/FiiO_FT1_Music_Reference.png) — refined for `GadgetryTech KB006x` with clean bass shelf (`175 Hz`), `3.8 + 6.15 kHz` dip recovery, and `7.8 kHz` treble control.
