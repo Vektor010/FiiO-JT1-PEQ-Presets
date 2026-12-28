@@ -655,7 +655,7 @@ foreach ($pt in $ftPts) {
     Draw-AutoDeltaArrow $g $pt.F $sVal $pVal $hVal $pt.BF $pt.BD $pt.Role $pt.C $padL $padT $plotW $plotH 35 80
 }
 $g.DrawString("FiiO FT1 — Music Reference (Бонус-профиль KB006x)", (New-Object System.Drawing.Font("Segoe UI Variable Display", 20, [System.Drawing.FontStyle]::Bold)), (New-Object System.Drawing.SolidBrush $cWhite), $padL, 20)
-$g.DrawString("Сравнение с эталоном Harman 2018 AE/OE (60 dB @ 500 Hz) | 7 полос, Preamp -6.2 dB (запас >= 2.08 dB), RMSE 1.50 dB", (New-Object System.Drawing.Font("Segoe UI Variable Text", 12)), (New-Object System.Drawing.SolidBrush $cMuted), $padL, 62)
+$g.DrawString("Сравнение с эталоном Harman 2018 AE/OE (60 dB @ 500 Hz) | 6 полос, Preamp -1.8 dB (запас >= 0.74 dB), RMSE 1.97 dB", (New-Object System.Drawing.Font("Segoe UI Variable Text", 12)), (New-Object System.Drawing.SolidBrush $cMuted), $padL, 62)
 
 $lx = $padL + 20; $ly = $padT + $plotH - 112
 $g.FillRectangle((New-Object System.Drawing.SolidBrush ([System.Drawing.Color]::FromArgb(224, 16, 18, 24))), $lx, $ly, 390, 94)
@@ -663,7 +663,7 @@ $g.DrawRectangle((New-Object System.Drawing.Pen $cBorder, 1), $lx, $ly, 390, 94)
 $legFT = @(
     @{ L="Harman 2018 AE/OE Target (ориентир)"; C=$cGreen; D=$true },
     @{ L="Stock FiiO FT1 (KB006x Avg L+R)"; C=$cStock; D=$false },
-    @{ L="With EQ (доработанный 7-полосный)"; C=$cCyan; D=$false }
+    @{ L="With EQ (громкий 6-полосный)"; C=$cCyan; D=$false }
 )
 for ($k = 0; $k -lt 3; $k++) {
     $pen = New-Object System.Drawing.Pen $legFT[$k].C, 3.5
@@ -674,7 +674,7 @@ for ($k = 0; $k -lt 3; $k++) {
 }
 $g.FillRectangle((New-Object System.Drawing.SolidBrush ([System.Drawing.Color]::FromArgb(26, 30, 40))), $padL, 1094, $plotW, 78)
 $g.DrawRectangle((New-Object System.Drawing.Pen $cBorder, 1), $padL, 1094, $plotW, 78)
-$g.DrawString("Итог (7 полос): убран избыточный бас (30-215 Hz) и горб 1.85 kHz, выровнены провалы 3.8 и 6.15 kHz без провала на 5.15 kHz и без горба на 8 kHz (Preamp -6.2 dB).", (New-Object System.Drawing.Font("Segoe UI Variable Text", 11.5)), (New-Object System.Drawing.SolidBrush $cWhite), ($padL + 18), 1106)
+$g.DrawString("Итог (6 полос): убран избыток баса (30-215 Hz) и горб 1.85 kHz, мягко выровнены 3.8 и 6.15 kHz без потери громкости (Preamp -1.8 dB).", (New-Object System.Drawing.Font("Segoe UI Variable Text", 11.5)), (New-Object System.Drawing.SolidBrush $cWhite), ($padL + 18), 1106)
 $cv.Bmp.Save((Join-Path $imgDir "FiiO_FT1_Music_Reference.png"), [System.Drawing.Imaging.ImageFormat]::Png)
 $g.Dispose(); $cv.Bmp.Dispose()
 Write-Host "Saved FiiO_FT1_Music_Reference.png"
