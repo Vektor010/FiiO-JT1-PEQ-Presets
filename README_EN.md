@@ -92,8 +92,8 @@ Filter 8: ON PK Fc 6150 Hz Gain -1.8 dB Q 3.5
 **04_Universal_NoDAC_LowGain.txt** *(best 24/7 without a dedicated DAC)*
 ```text
 Preamp: -4.5 dB
-Filter 1: ON LSC Fc 70 Hz Gain 2.2 dB Q 0.71
-Filter 2: ON PK Fc 112 Hz Gain -2.8 dB Q 1.15
+Filter 1: ON LSC Fc 45 Hz Gain 3.8 dB Q 0.71
+Filter 2: ON PK Fc 108 Hz Gain -6.4 dB Q 1.05
 Filter 3: ON PK Fc 215 Hz Gain 3.8 dB Q 1.8
 Filter 4: ON PK Fc 340 Hz Gain 1.6 dB Q 1.7
 Filter 5: ON PK Fc 2400 Hz Gain -1.4 dB Q 2.2
