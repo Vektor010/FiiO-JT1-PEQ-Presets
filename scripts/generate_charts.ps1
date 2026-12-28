@@ -257,8 +257,8 @@ $profiles = @(
     @{
         File="01_CS2_Competitive.txt"; Img="01_CS2_Competitive.png"
         Title="FiiO JT1 — 01 CS2 Competitive (сравнение с Harman 2018)"
-        SubExtra="6 полос PEQ, Preamp: -2.5 dB | Громкий игровой профиль без гула взрывов и без резкости"
-        Summary="Вывод: ослаблен бас (85 Hz -3.5 dB, 110 Hz -3.5 dB), мягко подняты 215 Hz (+2.0 dB) и 3.8 kHz (+2.0 dB), сглажены 2.4 и 6.15 kHz (-1.5 / -2.2 dB).`nPreamp -2.5 dB сохраняет высокую громкость даже без мощного ЦАПа. Пространственное позиционирование зависит также от HRTF и игрового аудиомикса."
+        SubExtra="8 полос PEQ, Preamp: -5.5 dB | Убрана маскировка взрывов, чистые шаги и без резкости выстрелов"
+        Summary="Вывод: ослаблен бас взрывов (85 Hz -4.0 dB, 108 Hz -4.2 dB), выровнены 215/340 Hz (+4.2/+2.0 dB) и 3.8/4.95 kHz (+3.8/+2.0 dB), смягчены 2.4 и 6.15 kHz (-1.6 / -2.0 dB).`nНа +2.0 dB громче старого -7.5 dB (запас +1.35 dB). Пространственное позиционирование зависит также от HRTF и игрового аудиомикса."
         Points=@(
             @{ F=110.0;  BF=62.0;   BD=73.8; Role="Мидбас: снижение избыточной массы и гулкости"; C=$cAmber },
             @{ F=215.0;  BF=370.0;  BD=44.5; Role="Верхний бас / нижняя середина: плотность и телесность"; C=$cCyan },
@@ -268,8 +268,8 @@ $profiles = @(
     @{
         File="02_Daily_Twitch_YouTube.txt"; Img="02_Daily_Twitch_YouTube.png"
         Title="FiiO JT1 — 02 Daily / Twitch / YouTube (сравнение с Harman 2018)"
-        SubExtra="5 полос PEQ, Preamp: -2.6 dB | Громкий профиль для стримов, видео и голоса без усталости"
-        Summary="Вывод: убран гул мидбаса (108 Hz -3.5 dB), добавлено тепло на 215 Hz (+2.2 dB) и разборчивость на 3.8 kHz (+2.0 dB), смягчены 2.4 и 6.15 kHz (-1.5 / -2.5 dB).`nГромкий комфортный звук (Preamp -2.6 dB) для чистых голосов, стримов и видео без «эффекта одеяла»."
+        SubExtra="7 полос PEQ, Preamp: -5.2 dB | Убрана «бочка» мидбаса, чистые голоса и комфорт весь день"
+        Summary="Вывод: убран гул на 108 Hz (-5.2 dB), выровнены 215/340 Hz (+4.2/+2.0 dB) и 3.8/4.95 kHz (+3.4/+1.8 dB), смягчены 2.4 и 6.15 kHz (-1.8 / -2.4 dB).`nЧистые голоса без шипящих (с/ш) и на +1.9 dB громче старого -7.1 dB (запас +1.61 dB)."
         Points=@(
             @{ F=108.0;  BF=62.0;   BD=73.8; Role="Мидбас: снижение избыточной массы и гулкости"; C=$cAmber },
             @{ F=215.0;  BF=370.0;  BD=44.5; Role="Верхний бас / нижняя середина: плотность и телесность"; C=$cCyan },
@@ -279,8 +279,8 @@ $profiles = @(
     @{
         File="03_Music_Reference.txt"; Img="03_Music_Reference.png"
         Title="FiiO JT1 — 03 Music Reference (сравнение с Harman 2018)"
-        SubExtra="7 полос PEQ, Preamp: -2.8 dB | Громкий сбалансированный звук для музыки без глухоты и шипения"
-        Summary="Вывод: глубокий бас (45 Hz +1.5 dB), убрана бочка (108 Hz -4.2 dB), выровнены 215/340 Hz (+2.4/+1.0 dB) и 3.8 kHz (+2.2 dB), сглажены 2.4 и 6.15 kHz (-1.2 / -2.2 dB).`nСбалансированный громкий профиль (Preamp -2.8 dB, запас ~1.0 dB) — на +5.2 dB громче старого -8.0 dB."
+        SubExtra="8 полос PEQ, Preamp: -6.0 dB | Убраны минусы JT1 (бочка 108 Hz и провалы 215/3.8k) без шипения (RMSE 1.92 dB)"
+        Summary="Вывод: собран саббас (40 Hz -0.8 dB), убрана «бочка» (108 Hz -5.8 dB), восстановлены 215/340 Hz (+5.0/+2.2 dB) и 3.8/4.95 kHz (+3.8/+2.2 dB), сглажены 2.4/6.15 kHz.`nУбраны минусы по замерам GadgetryTech KB006x и отзывам Reddit/Head-Fi; на +2.0 dB громче старого -8.0 dB (запас +1.76 dB)."
         Points=@(
             @{ F=108.0;  BF=62.0;   BD=73.8; Role="Мидбас: снижение избыточной массы и гулкости"; C=$cAmber },
             @{ F=215.0;  BF=370.0;  BD=44.5; Role="Верхний бас / нижняя середина: плотность и телесность"; C=$cCyan },
@@ -373,9 +373,9 @@ $g.DrawRectangle((New-Object System.Drawing.Pen $cBorder, 1), $lx, $ly, 495, 175
 $compLeg = @(
     @{ L="Harman 2018 AE/OE Target"; C=$cGreen; D=$true },
     @{ L="Stock FiiO JT1 (до PEQ)"; C=$cStock; D=$false },
-    @{ L="01 CS2 Competitive (Preamp -2.5 dB, 6 полос)"; C=$cAmber; D=$false },
-    @{ L="02 Daily / Twitch / YT (Preamp -2.6 dB, 5 полос)"; C=$cPurple; D=$false },
-    @{ L="03 Music Reference (Preamp -2.8 dB, 7 полос)"; C=$cCyan; D=$false },
+    @{ L="01 CS2 Competitive (Preamp -5.5 dB, 8 полос)"; C=$cAmber; D=$false },
+    @{ L="02 Daily / Twitch / YT (Preamp -5.2 dB, 7 полос)"; C=$cPurple; D=$false },
+    @{ L="03 Music Reference (Preamp -6.0 dB, 8 полос)"; C=$cCyan; D=$false },
     @{ L="04 Universal / Warm Light (Preamp -2.5 dB, 4 полосы)"; C=$cRed; D=$false }
 )
 for ($k = 0; $k -lt 6; $k++) {

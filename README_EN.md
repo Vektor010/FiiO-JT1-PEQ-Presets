@@ -43,9 +43,9 @@ Preamp values for `01–03` are strictly derived from the locked filters using t
 
 | Profile | File | Preamp | MaxBoost (48 / 96 / 192 kHz) | Clipping Margin |
 | :--- | :--- | :--- | :--- | :--- |
-| `01 CS2 Competitive` | [`01_CS2_Competitive.txt`](presets/01_CS2_Competitive.txt) (6 bands) | **`-2.5 dB`** | `+1.561 / +1.532 / +1.524 dB` | **`+0.939 / +0.968 / +0.976 dB`** |
-| `02 Daily / Twitch / YouTube` | [`02_Daily_Twitch_YouTube.txt`](presets/02_Daily_Twitch_YouTube.txt) (5 bands) | **`-2.6 dB`** | `+1.536 / +1.504 / +1.496 dB` | **`+1.064 / +1.096 / +1.104 dB`** |
-| `03 Music Reference` | [`03_Music_Reference.txt`](presets/03_Music_Reference.txt) (7 bands) | **`-2.8 dB`** | `+1.815 / +1.787 / +1.780 dB` | **`+0.985 / +1.013 / +1.020 dB`** |
+| `01 CS2 Competitive` | [`01_CS2_Competitive.txt`](presets/01_CS2_Competitive.txt) (8 bands) | **`-5.5 dB`** | `+4.123 / +4.145 / +4.151 dB` | **`+1.377 / +1.355 / +1.349 dB`** |
+| `02 Daily / Twitch / YouTube` | [`02_Daily_Twitch_YouTube.txt`](presets/02_Daily_Twitch_YouTube.txt) (7 bands) | **`-5.2 dB`** | `+3.581 / +3.592 / +3.594 dB` | **`+1.619 / +1.608 / +1.606 dB`** |
+| `03 Music Reference` | [`03_Music_Reference.txt`](presets/03_Music_Reference.txt) (8 bands) | **`-6.0 dB`** | `+4.209 / +4.234 / +4.239 dB` | **`+1.791 / +1.766 / +1.761 dB`** |
 | `04 Universal / Warm Light` | [`04_Universal_NoDAC_LowGain.txt`](presets/04_Universal_NoDAC_LowGain.txt) (4 bands) | **`-2.5 dB`** | `<= +2.0 dB` | **`>= +0.5 dB`** ([chart](images/04_Universal_NoDAC_LowGain.png)) |
 
 <details>
@@ -53,35 +53,40 @@ Preamp values for `01–03` are strictly derived from the locked filters using t
 
 **01_CS2_Competitive.txt**
 ```text
-Preamp: -2.5 dB
-Filter 1: ON LSC Fc 85 Hz Gain -3.5 dB Q 0.71
-Filter 2: ON PK Fc 110 Hz Gain -3.5 dB Q 1.1
-Filter 3: ON PK Fc 215 Hz Gain 2.0 dB Q 1.7
-Filter 4: ON PK Fc 2400 Hz Gain -1.5 dB Q 2.2
-Filter 5: ON PK Fc 3800 Hz Gain 2.0 dB Q 2.0
-Filter 6: ON PK Fc 6150 Hz Gain -2.2 dB Q 3.2
+Preamp: -5.5 dB
+Filter 1: ON LSC Fc 85 Hz Gain -4.0 dB Q 0.71
+Filter 2: ON PK Fc 108 Hz Gain -4.2 dB Q 1.1
+Filter 3: ON PK Fc 215 Hz Gain 4.2 dB Q 1.8
+Filter 4: ON PK Fc 340 Hz Gain 2.0 dB Q 1.7
+Filter 5: ON PK Fc 2400 Hz Gain -1.6 dB Q 2.2
+Filter 6: ON PK Fc 3800 Hz Gain 3.8 dB Q 2.0
+Filter 7: ON PK Fc 4950 Hz Gain 2.0 dB Q 2.4
+Filter 8: ON PK Fc 6150 Hz Gain -2.0 dB Q 3.2
 ```
 
 **02_Daily_Twitch_YouTube.txt**
 ```text
-Preamp: -2.6 dB
-Filter 1: ON PK Fc 108 Hz Gain -3.5 dB Q 1.05
-Filter 2: ON PK Fc 215 Hz Gain 2.2 dB Q 1.7
-Filter 3: ON PK Fc 2400 Hz Gain -1.5 dB Q 2.2
-Filter 4: ON PK Fc 3800 Hz Gain 2.0 dB Q 2.0
-Filter 5: ON PK Fc 6150 Hz Gain -2.5 dB Q 3.2
+Preamp: -5.2 dB
+Filter 1: ON PK Fc 108 Hz Gain -5.2 dB Q 1.05
+Filter 2: ON PK Fc 215 Hz Gain 4.2 dB Q 1.8
+Filter 3: ON PK Fc 340 Hz Gain 2.0 dB Q 1.7
+Filter 4: ON PK Fc 2400 Hz Gain -1.8 dB Q 2.2
+Filter 5: ON PK Fc 3800 Hz Gain 3.4 dB Q 2.0
+Filter 6: ON PK Fc 4950 Hz Gain 1.8 dB Q 2.4
+Filter 7: ON PK Fc 6150 Hz Gain -2.4 dB Q 3.2
 ```
 
 **03_Music_Reference.txt**
 ```text
-Preamp: -2.8 dB
-Filter 1: ON LSC Fc 45 Hz Gain 1.5 dB Q 0.71
-Filter 2: ON PK Fc 108 Hz Gain -4.2 dB Q 1.05
-Filter 3: ON PK Fc 215 Hz Gain 2.4 dB Q 1.7
-Filter 4: ON PK Fc 340 Hz Gain 1.0 dB Q 1.7
-Filter 5: ON PK Fc 2400 Hz Gain -1.2 dB Q 2.2
-Filter 6: ON PK Fc 3800 Hz Gain 2.2 dB Q 2.0
-Filter 7: ON PK Fc 6150 Hz Gain -2.2 dB Q 3.2
+Preamp: -6.0 dB
+Filter 1: ON PK Fc 40 Hz Gain -0.8 dB Q 1.3
+Filter 2: ON PK Fc 108 Hz Gain -5.8 dB Q 1.05
+Filter 3: ON PK Fc 215 Hz Gain 5.0 dB Q 1.8
+Filter 4: ON PK Fc 340 Hz Gain 2.2 dB Q 1.7
+Filter 5: ON PK Fc 2400 Hz Gain -1.5 dB Q 2.2
+Filter 6: ON PK Fc 3800 Hz Gain 3.8 dB Q 2.0
+Filter 7: ON PK Fc 4950 Hz Gain 2.2 dB Q 2.4
+Filter 8: ON PK Fc 6150 Hz Gain -2.2 dB Q 3.2
 ```
 
 **04_Universal_NoDAC_LowGain.txt** *(warm 4-band light tuning)*
